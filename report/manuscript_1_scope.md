@@ -145,7 +145,7 @@ The first manuscript is theoretically complete when:
 - H12 is derived; **complete**
 - H12 is numerically verified against the exact recurrence; **complete**
 - the five core figures/tables can be produced reproducibly;
-- the theorem/lemma hierarchy has been consolidated from H1-H12;
+- the theorem/lemma hierarchy has been consolidated from H1-H12; **complete**
 - relevant literature has been reviewed for positioning and terminology.
 
 At that point, development should shift from discovering more phenomena to writing, simplifying, and validating the manuscript.

@@ -1,8 +1,8 @@
 gothamloops.stats PROJECT HANDOFF
 ================================
 Updated: 2026-10-09
-Handoff version: v5
-Purpose: manuscript-theory-freeze checkpoint after completing and numerically verifying H12. Manuscript 1 is now scoped to the balanced centered ICC frontier/dynamics story, with no additional theory to be added unless drafting exposes a specific logical gap.
+Handoff version: v6
+Purpose: manuscript-construction checkpoint after theory freeze through H12 and review of the five core manuscript displays. The ICC manuscript story and display sequence are now fixed; the next phase is focused literature positioning and drafting.
 
 PROJECT
 -------
@@ -192,12 +192,22 @@ Current research notebook:
   report/gotham_sequence_hypotheses.Rmd
   report/gotham_sequence_hypotheses.docx
 
-Manuscript-scoping files:
+Manuscript-scoping / construction files:
 
   report/manuscript_1_scope.md
   report/manuscript_1_theorem_map.md
+  report/manuscript_1_figures.Rmd
+  report/manuscript_1_figures.docx
+  report/manuscript_1_display_decisions.md
+  data-raw/manuscript_1_figures.R
 
-The hypothesis report remains an exploratory derivation notebook. The scope and theorem-map files now control Manuscript 1 and should be treated as the anti-scope-creep guardrails.
+The hypothesis report remains an exploratory derivation notebook. The scope, theorem map, and display-decision files now control Manuscript 1 and should be treated as anti-scope-creep guardrails.
+
+The generated intermediate figure/table files under:
+
+  report/manuscript_1_artifacts/
+
+are reproducible build products and need not be tracked by Git.
 
 
 VALIDATION STATUS
@@ -969,37 +979,106 @@ IMPORTANT TERMINOLOGY / INTERPRETATION CAUTIONS
 12. H11's stationary-ergodic result identifies the first-order exponent. At E[h(C)] = 0, stronger dependence assumptions are needed before claiming convergence to a finite positive random limit.
 
 
+MANUSCRIPT DISPLAY REVIEW
+-------------------------
+Status:
+  core display set reviewed and accepted as one coherent manuscript sequence
+
+The display sequence is:
+
+  same ICC
+    -> different admissible geometry
+    -> different sequential dynamics
+    -> nonlinear neutrality
+    -> different stochastic regimes
+    -> dependence-driven variability at neutrality
+
+Display decisions:
+
+1. FIGURE 1 = TWO PANELS
+   Panel A:
+     frontier radius versus alignment at fixed ICC
+
+   Panel B:
+     representative observation profiles on the same frontier
+
+   Panel A carries the theorem-level geometric result.
+   Panel B is explanatory and should not be treated as a separate result.
+
+2. FIGURE 2 = SEQUENTIAL REGIMES
+   Keep:
+     - fixed opposing alignment
+     - fixed orthogonality
+     - exact finite-n neutral policy
+     - fixed reinforcing alignment
+
+   Use the 50-step window in the manuscript display.
+   This preserves the finite-sample distinction between orthogonality and exact neutrality while still showing clear contraction and expansion.
+
+3. FIGURE 3 = NONLINEAR DRIFT / NEUTRALITY
+   Keep the h(c) curve plus the chord joining h(-0.5) and h(+0.5).
+
+   The equal-frequency midpoint lies above zero drift.
+   The Gotham-neutral weighted average lies at the chord's zero crossing after shifting weight toward the opposing direction.
+
+   This is one of the manuscript's strongest conceptual figures.
+
+4. FIGURE/TABLE 4 = SAME E[C], DIFFERENT REGIMES
+   Keep the figure and a compact table.
+
+   All example distributions have the same E[C] = -0.10 but different E[h(C)] and therefore different contraction / expansion regimes.
+
+5. FIGURE/TABLE 5 = NEUTRAL MARKOV DEPENDENCE
+   Keep the figure and compact verification table.
+
+   The stationary marginal and zero asymptotic drift are held fixed.
+   Persistence changes the spread of the final structural scale.
+
+Current display-review document:
+  report/manuscript_1_figures.docx
+
+The v2 display review fixes the main interpretability issues from v1:
+  - Figure 2 now uses a 50-step window;
+  - Figure 3 explicitly shows the mixture chord and weighted averages;
+  - Tables 4 and 5 were simplified.
+
+Remaining presentation note:
+  the Word review tables still show some narrow-column wrapping artifacts. This is a manuscript-typesetting issue, not a scientific or display-selection problem. Final table formatting should be handled during manuscript drafting rather than by adding more theory.
+
+No display review exposed a missing theorem.
+Do NOT reopen theory on the basis of the display review.
+
+
 NEXT MANUSCRIPT PHASE
 ---------------------
-Theory discovery for Manuscript 1 is complete through H12.
+Theory discovery is complete through H12, theorem consolidation is complete, and the core display set has been reviewed.
 
-The next work should be manuscript construction, not further theory expansion.
+The next task is a FOCUSED LITERATURE / POSITIONING REVIEW.
 
-Order of work:
+The literature review should answer only manuscript-relevant questions:
 
-  1. consolidate H1-H12 into the theorem / lemma hierarchy in:
-       report/manuscript_1_theorem_map.md
+  1. How has ICC traditionally been interpreted as a summary of clustered / grouped dependence?
 
-  2. build the five planned manuscript figures/tables:
-       - static ICC frontier / representative profiles
-       - fixed-alignment sequential contraction / neutral / expansion
-       - nonlinear drift h(c) and structural neutrality
-       - same-E[C], different-E[h(C)] stochastic regimes
-       - neutral Markov persistence versus limiting variability
+  2. What literature discusses the fact that a scalar dependence or variance-component summary does not uniquely determine the underlying joint data geometry?
 
-  3. conduct a focused literature review for positioning and terminology
+  3. What existing work is closest to the manuscript's frontier / constrained-geometry viewpoint?
 
-  4. draft the Introduction around:
-       "Same ICC, Different Geometry"
+  4. What existing work is closest to the sequential / stochastic recurrence viewpoint?
 
-  5. draft Methods / Results around the five-result theorem hierarchy
+  5. Which terminology will make the contribution legible to statistical-methodology readers without overclaiming novelty?
 
-  6. move supporting algebra and reproducibility checks to appendix / supplement as needed
+  6. What journals or methodological audiences are plausible homes for the paper?
+
+After positioning is clear:
+
+  - draft the Introduction around "Same ICC, Different Geometry";
+  - draft Methods / Results around the five-result theorem hierarchy;
+  - move proof detail and reproducibility checks to appendix / supplement.
 
 Default stopping rule:
   NO H13.
 
-Only reopen theory if drafting identifies a specific missing result needed for the manuscript argument.
+Do not broaden to other structural criteria, unbalanced groups, spatial loops, KPZ, or downstream inferential simulations in Manuscript 1.
 
 
 LATER SIMULATION PROGRAM
@@ -1041,27 +1120,29 @@ Do not divert into these spatial branches until the statistical framework's next
 
 GIT / CHECKPOINT STATUS
 -----------------------
-Last pushed commit explicitly confirmed in the handoff history:
+Last confirmed pushed checkpoint:
 
-  8e1eb7b  Develop sequential Gotham geometry and neutral control rules
+  c12451f  Freeze Manuscript 1 theory through H12
 
-Later H4/H5, H10-H12, and manuscript-scope work may already have been committed in the local repository; do NOT infer that from this file.
+At that checkpoint:
 
-Before the current checkpoint commit, use:
+  HEAD -> main
+  origin/main -> main
+  working tree clean
 
-  git status --short
-  git log -3 --oneline --decorate
+The manuscript-display work occurred after c12451f and should be committed as the next checkpoint.
 
-as authoritative.
-
-Files expected to be part of the current manuscript-theory-freeze checkpoint include:
+Expected manuscript-display files include:
 
   PROJECT_HANDOFF.txt
-  data-raw/stochastic_alignment_exploration.R
-  report/gotham_sequence_hypotheses.Rmd
-  report/gotham_sequence_hypotheses.docx
+  .gitignore
+  data-raw/manuscript_1_figures.R
+  report/manuscript_1_figures.Rmd
+  report/manuscript_1_figures.docx
+  report/manuscript_1_display_decisions.md
   report/manuscript_1_scope.md
-  report/manuscript_1_theorem_map.md
+
+Generated intermediate files under report/manuscript_1_artifacts/ are reproducible and are intentionally ignored.
 
 Actual git status is authoritative.
 
@@ -1097,8 +1178,10 @@ Then read:
   data-raw/stochastic_alignment_exploration.R
   report/manuscript_1_scope.md
   report/manuscript_1_theorem_map.md
+  report/manuscript_1_display_decisions.md
+  report/manuscript_1_figures.docx
 
-before changing the model or manuscript story.
+before changing the manuscript story.
 
 
 DO NOT LOSE THESE DESIGN PRINCIPLES
@@ -1116,12 +1199,13 @@ DO NOT LOSE THESE DESIGN PRINCIPLES
 - Prefer bounded, decision-oriented development steps.
 - Keep the package useful as a scientific research object, not merely a game implementation.
 - Manuscript 1 is theory-frozen through H12: prioritize story, figures, literature positioning, and writing over discovering additional phenomena.
+- The five-display manuscript sequence is now accepted; revise presentation only when it improves communication, not to reopen scientific scope.
 
 
 END OF HANDOFF
 --------------
 Current milestone:
-  Manuscript 1 theory freeze reached through H12.
+  Manuscript 1 theory freeze reached through H12, theorem hierarchy consolidated, and five-display manuscript sequence reviewed and accepted.
 
 Automated package baseline:
   285 tests passing
@@ -1129,9 +1213,12 @@ Automated package baseline:
     0 errors | 0 warnings | 0 notes
     duration 50.9s
 
-Strongest manuscript result:
-  a fixed ICC does not imply a unique observation-space geometry or dynamic regime. Directional alignment generates an anisotropic frontier; the normalized recurrence makes neutrality nonlinear; stochastic first-order behavior is governed by E[h(C)]; and at neutral marginal drift, temporal dependence changes limiting-scale variability without changing neutrality.
+Strongest manuscript story:
+  a fixed ICC does not imply a unique observation-space geometry or dynamic regime. Directional alignment generates an anisotropic frontier; threshold-following reduces to a scale-free recurrence; neutrality is nonlinear; stochastic first-order behavior is governed by E[h(C)]; and at neutral marginal drift, temporal dependence changes limiting-scale variability without changing neutrality.
+
+Display status:
+  Figure 1A/1B, Figure 2, Figure 3, Figure/Table 4, and Figure/Table 5 all earn a place in the manuscript story. No new theorem is needed.
 
 Immediate next task:
-  build the five planned manuscript figures/tables, consolidate theorem/lemma presentation, review the positioning literature, and begin writing. Do not add H13 by default.
+  conduct the focused literature / positioning review, then begin drafting the Introduction and theorem/results narrative. Do not add H13 by default.
 

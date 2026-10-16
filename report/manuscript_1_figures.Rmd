@@ -1,0 +1,322 @@
+---
+title: "Gotham Loops Manuscript 1: Core Display Review"
+output:
+  word_document:
+    toc: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE
+)
+
+project_root <- if (
+  file.exists("DESCRIPTION")
+) {
+  "."
+} else if (
+  file.exists("../DESCRIPTION")
+) {
+  ".."
+} else {
+  stop(
+    "Could not locate the gothamloops.stats package root."
+  )
+}
+
+devtools::load_all(
+  project_root,
+  quiet = TRUE
+)
+
+stochastic_script <- file.path(
+  project_root,
+  "data-raw",
+  "stochastic_alignment_exploration.R"
+)
+
+display_script <- file.path(
+  project_root,
+  "data-raw",
+  "manuscript_1_figures.R"
+)
+
+if (!file.exists(stochastic_script)) {
+  stop(
+    "Could not locate data-raw/stochastic_alignment_exploration.R."
+  )
+}
+
+if (!file.exists(display_script)) {
+  stop(
+    "Could not locate data-raw/manuscript_1_figures.R."
+  )
+}
+
+source(
+  stochastic_script,
+  local = knitr::knit_global()
+)
+
+source(
+  display_script,
+  local = knitr::knit_global()
+)
+
+dat <- data.frame(
+  group = rep(
+    c(
+      "A",
+      "B",
+      "C"
+    ),
+    each = 3
+  ),
+  y = 1:9
+)
+
+state <- gotham_state(
+  dat,
+  outcome = "y",
+  group = "group"
+)
+
+tau <- 0.80
+
+display_review <- build_manuscript_1_displays(
+  state = state,
+  tau = tau,
+  output_dir = file.path(
+    project_root,
+    "report",
+    "manuscript_1_artifacts"
+  )
+)
+
+artifact_path <- function(
+    filename
+) {
+  file.path(
+    display_review$output_dir,
+    filename
+  )
+}
+```
+
+# Purpose
+
+This report is a **manuscript display review**, not another hypothesis notebook.
+
+Manuscript 1 is theory-frozen through H12. The goal here is to ask whether the five planned displays tell the intended story clearly enough to support a paper organized around:
+
+> **Same ICC, Different Geometry**
+
+The displays use the same canonical balanced three-group example and \(\tau=0.80\) used in the derivation notebook. Their purpose is explanatory and reproducible rather than to introduce additional theory.
+
+# Display 1. A Fixed ICC Defines an Anisotropic Observation-Space Frontier
+
+The first display should establish the paper's motivating geometric fact before any sequential theory appears.
+
+## 1A. Frontier radius versus alignment
+
+```{r display-1a, out.width="92%"}
+knitr::include_graphics(
+  artifact_path(
+    "figure_1a_frontier_anisotropy.png"
+  )
+)
+```
+
+The frontier radius increases monotonically as the proposal moves from opposing to reinforcing the current between-group structure. Every point shown lies on the **same target ICC**.
+
+**Manuscript job:** communicate that a scalar ICC threshold does not identify a unique amount of admissible observation-space heterogeneity.
+
+## 1B. Representative observation profiles
+
+```{r display-1b, out.width="92%"}
+knitr::include_graphics(
+  artifact_path(
+    "figure_1b_representative_profiles.png"
+  )
+)
+```
+
+These are representative microstates for \(c=-1,0,+1\) on the same ICC frontier.
+
+**Manuscript job:** make the abstract radius/alignment geometry concrete in the original observation scale.
+
+# Display 2. Sequential Frontier-Following Produces Distinct Structural Regimes
+
+```{r display-2, out.width="92%"}
+knitr::include_graphics(
+  artifact_path(
+    "figure_2_sequential_regimes.png"
+  )
+)
+```
+
+The 50-step window is deliberately retained here because it makes the finite-sample distinction between orthogonality and exact structural neutrality visible while still showing clear contraction and expansion.
+
+The display separates:
+
+- a fixed opposing direction, which contracts between-group geometry;
+- fixed orthogonality, which is slightly expansive at finite \(n\) but approaches a finite positive scale;
+- the exact finite-\(n\) neutral policy, which holds group-offset SS constant;
+- a fixed reinforcing direction, which expands the geometry.
+
+**Manuscript job:** visually motivate the scale-free recurrence and distinguish orthogonality from exact structural neutrality.
+
+# Display 3. Directional Balance Is Not Structural Balance
+
+```{r display-3, out.width="92%"}
+knitr::include_graphics(
+  artifact_path(
+    "figure_3_nonlinear_drift.png"
+  )
+)
+```
+
+The curve is the asymptotic drift function
+
+\[
+h(c)=2c z_\infty(c).
+\]
+
+For the illustrative pair \(c=\pm0.5\), the dashed chord represents mixtures of the two available directions. Its midpoint corresponds to equal positive and negative frequency: raw mean alignment is zero, but average Gotham drift is positive. The chord crosses zero drift only after assigning greater weight to the opposing direction, producing a negative ordinary mean alignment.
+
+For this example, the neutral positive share is:
+
+```{r display-3-neutral-share}
+display_review$neutral_positive_share
+```
+
+and the corresponding ordinary mean alignment is:
+
+```{r display-3-neutral-mean}
+display_review$neutral_mean_alignment
+```
+
+**Manuscript job:** explain the directional asymmetry that makes ordinary balance an inadequate neutrality criterion.
+
+# Display 4. The Same Mean Alignment Can Produce Different Stochastic Regimes
+
+All three IID distributions below have \(E[C]=-0.10\).
+
+```{r display-4, out.width="92%"}
+knitr::include_graphics(
+  artifact_path(
+    "figure_4_same_mean_different_regimes.png"
+  )
+)
+```
+
+```{r display-4-table}
+display_4_table <- display_review$iid_table[
+  ,
+  c(
+    "scenario",
+    "mean_alignment",
+    "asymptotic_drift",
+    "empirical_mean_exponent",
+    "median_final_A_ratio",
+    "regime"
+  ),
+  drop = FALSE
+]
+
+names(display_4_table) <- c(
+  "Distribution",
+  "E[C]",
+  "E[h(C)]",
+  "Empirical exponent",
+  "Median final A ratio",
+  "Regime"
+)
+
+display_4_table$Distribution <- gsub(
+  "_",
+  " ",
+  display_4_table$Distribution,
+  fixed = TRUE
+)
+
+knitr::kable(
+  display_4_table,
+  digits = 4,
+  row.names = FALSE
+)
+```
+
+**Manuscript job:** make the H10 result memorable. The ordinary mean \(E[C]\) is identical, but \(E[h(C)]\) changes sign and magnitude, producing contraction or expansion.
+
+# Display 5. At Stochastic Neutrality, Dependence Changes Variability
+
+Each process below has the same support, the same neutral stationary marginal distribution, and therefore the same zero asymptotic Gotham drift.
+
+```{r display-5, out.width="92%"}
+knitr::include_graphics(
+  artifact_path(
+    "figure_5_neutral_markov_variability.png"
+  )
+)
+```
+
+```{r display-5-table}
+display_5_table <- display_review$markov_table[
+  ,
+  c(
+    "rho",
+    "theoretical_sd_log_ratio",
+    "empirical_sd_log_ratio",
+    "median_final_A_ratio",
+    "q025_final_A_ratio",
+    "q975_final_A_ratio"
+  ),
+  drop = FALSE
+]
+
+names(display_5_table) <- c(
+  "rho",
+  "Theoretical SD(log A ratio)",
+  "Empirical SD(log A ratio)",
+  "Median final A ratio",
+  "2.5% final A ratio",
+  "97.5% final A ratio"
+)
+
+knitr::kable(
+  display_5_table,
+  digits = 4,
+  row.names = FALSE
+)
+```
+
+**Manuscript job:** close the paper's stochastic story. Marginal nonlinear drift determines the regime, while persistence determines uncertainty in the limiting structural scale.
+
+# Does This Set Tell One Story?
+
+The intended progression is:
+
+\[
+\text{fixed ICC}
+\rightarrow
+\text{anisotropic frontier}
+\rightarrow
+\text{sequential recurrence}
+\rightarrow
+\text{nonlinear neutrality}
+\rightarrow
+\text{stochastic drift}
+\rightarrow
+\text{dependence-driven variability}.
+\]
+
+Before drafting the manuscript, review the displays for three things:
+
+1. **Necessity:** does every display advance that progression, or is any one redundant?
+2. **Interpretability:** can the reader understand the substantive point before reading the proof?
+3. **Economy:** can any display be simplified while retaining its manuscript job?
+
+No new mathematical result should be introduced from this review unless the display exercise exposes a genuine logical gap.
