@@ -6,19 +6,21 @@ output:
     reference_docx: manuscript_1_word_reference.docx
 ---
 
+# Abstract
+
+We investigate the extent to which observations can depart from their group means under a fixed intraclass correlation (ICC) constraint, and how repeated maximal departures along selected directions shape the evolving group structure. For balanced grouped data and the one-way ANOVA single-measure sample ICC, we establish conditions under which centered additions of one observation per group have a unique positive frontier radius in every direction. The radius increases strictly with alignment to the current centered group means. Repeated frontier-following updates admit an exact scale-free recurrence for the sum of squared group offsets. Its nonlinear directional drift distinguishes directional balance from structural neutrality. Under independent and identically distributed alignments, the expected drift determines the almost-sure power-law growth exponent, and every nondegenerate mean-zero alignment distribution induces expansion. The exponent extends to stationary ergodic alignments. For stationary two-state Markov alignments with strictly positive transition probabilities and neutral marginal drift, the group-offset sum of squares converges almost surely to a finite positive limit. At a fixed stationary marginal, temporal persistence affects the variance of the log structural ratio without changing its expectation. Reproducible numerical experiments illustrate these results.
+
 # Introduction
 
-An intraclass correlation coefficient (ICC) summarizes similarity among observations within the same group, but a fixed ICC does not uniquely determine their configuration. This raises a constructive question: how far can new observations depart from existing group means while preserving a specified ICC? In reliability research, ICCs quantify agreement or consistency under particular measurement designs; in clustered studies, they describe aspects of within-group dependence relevant to study design and analysis. Different ICC formulations have different interpretations, so the measurement design, model, and estimator must be specified (Shrout & Fleiss, 1979; McGraw & Wong, 1996; Eldridge & Ukoumunne, 2009; Koo & Li, 2016).
+We investigate the extent to which observations can depart from their group means under a fixed intraclass correlation (ICC) constraint, and how repeated maximal departures along selected directions shape the evolving group structure. In reliability research, ICCs quantify agreement or consistency under particular measurement designs (Shrout & Fleiss, 1979; McGraw & Wong, 1996); in clustered studies, they describe aspects of within-group dependence relevant to study design and analysis (Eldridge et al., 2009). Different ICC formulations have different interpretations, making specification of the measurement design, model, and estimator important (Koo & Li, 2016).
 
-The general phenomenon that distinct datasets can share statistical summaries is well known. Anscombe (1973) illustrated it through datasets with similar numerical summaries and markedly different graphical patterns. Subsequent work constructed alternative datasets with matching statistics or regression fits (Chatterjee & Firat, 2007; Haslett & Govindaraju, 2009; Matejka & Fitzmaurice, 2017). These contributions motivate looking beyond a summary value, but our concern is more specific: rather than searching generally for alternative datasets with matching statistics, we examine the geometry of *possible additions to an existing grouped dataset* when an explicitly defined sample ICC is constrained.
+Previous approaches to constrained data generation include genetic-algorithm searches for alternative datasets with matching summary statistics (Chatterjee & Firat, 2007), exact constructions preserving multiple regression fits (Haslett & Govindaraju, 2009), and simulated annealing using successive perturbations of individual observations (Matejka & Fitzmaurice, 2017). Our approach instead derives an analytic directional boundary for additions to an existing grouped dataset and studies the dynamics induced by repeatedly following that boundary.
 
-Consider $G$ groups containing $n$ observations each. We add one observation to every group and express those proposed values as deviations from the current group means. For centered proposals, two quantities describe the essential directional geometry: the Euclidean magnitude of the deviations and their alignment with the existing vector of centered group means. We ask how far proposals can move along a selected direction while attaining a prescribed updated ICC, and what happens when such additions are repeated. We call the set of proposals that attain a target sample ICC value $\tau$ an **ICC frontier**. The analysis concerns the realized balanced one-way analysis-of-variance (ANOVA) single-measure ICC estimator, not a population variance-component parameter.
+Consider $G$ groups containing $n$ observations each. We add one observation to every group and express the proposed values as deviations from the current group means. The increase in the within-group sum of squares is proportional to the squared Euclidean magnitude of these deviations. For centered proposals, the directional geometry is described by this magnitude and the alignment with the current vector of centered group means. We call the set of proposals attaining a target sample ICC value $\tau$ an **ICC frontier**. The analysis concerns the realized balanced one-way analysis-of-variance (ANOVA) single-measure ICC estimator, not a population variance-component parameter.
 
-The first part of the paper characterizes this frontier. We derive exact update relationships and establish conditions under which each direction has a unique positive frontier radius. The resulting frontier is directionally asymmetric: opposing and reinforcing directions permit different magnitudes of displacement even when the updated ICC is identical. The second part asks how group geometry changes when successive additions are selected on the frontier. A normalized recurrence provides a tractable description of this process and reveals that retaining the same ICC does not imply retaining a fixed amount of between-group separation. It also distinguishes ordinary directional balance from *structural neutrality*.
+We first establish conditions under which each direction has a unique positive frontier radius, characterizing the maximum admissible increase in within-group dispersion along that direction subject to the updated ICC being at least the target. We then derive an exact scale-free recurrence for the group-offset sum of squares under successive frontier-following updates. The recurrence yields contrasting structural growth regimes and distinguishes ordinary directional balance from *structural neutrality*.
 
-The final part considers random sequences of proposal directions. We characterize the long-run behavior induced by independent alignments and then examine what changes when directions exhibit temporal dependence. The principal distinction is between the distributional features that govern systematic structural growth or contraction and the dependence features that govern variability when the process is structurally neutral. These results extend the geometric question from a single constrained update to the behavior of an entire sequence of constrained updates.
-
-We first characterize the single-update ICC frontier, then derive its sequential and neutral-drift dynamics, and finally analyze stochastic alignment sequences.
+Finally, we characterize the stochastic growth exponent under independent and stationary ergodic alignments. For a neutral two-state Markov alignment process, we examine convergence and the effect of temporal dependence on log-scale variability at a fixed stationary marginal. Together, these results connect single-update geometry to the long-run behavior of constrained sequential updates.
 
 # Mathematical Framework and Methods
 
@@ -78,7 +80,7 @@ B\prime = (n + 1)A + 2\sqrt{A}\, rc + \frac{r^{2}}{n + 1}\quad\quad(2b) \\
 A\prime = A + \frac{2\sqrt{A}\, rc}{n + 1} + \frac{r^{2}}{(n + 1)^{2}}\quad\quad(2c)
 \end{matrix}$$
 
-Thus a centered proposal has a low-dimensional **macrostate** $(r,c)$ for the quantities of interest. More than one deviation vector can share this macrostate, but all such vectors produce the same updated $A$, $B$, $W$, and sample ICC. Their individual proposed observations may differ.
+Thus a centered proposal has a low-dimensional **macrostate** $(r,c)$ that determines the updated $A$, $B$, $W$, and sample ICC. By Equation (2a), the increment in within-group sum of squares is strictly increasing in $r>0$. Maximizing the admissible radius along a direction therefore maximizes that increment along the same direction.
 
 ## The fixed-ICC frontier
 
@@ -178,7 +180,7 @@ $$
 \boxed{\frac{d r_\tau(c)}{dc}>0\quad\text{for all }c\in[-1,1].}
 $$
 
-Consequently, an opposing proposal ($c<0$) reaches the same target ICC after a smaller displacement than an otherwise comparable reinforcing proposal ($c>0$). The frontier is **directionally anisotropic** even though every point on it has the same updated ICC.
+Consequently, a reinforcing proposal ($c>0$) permits a larger maximal displacement and a larger increment in within-group sum of squares than an opposing proposal ($c<0$). The frontier is **directionally anisotropic**.
 
 For a state already on the threshold, $\rho=\tau$, the zero-radius headroom formula gives $\rho_0(n,\tau)>\tau$. The theorem's condition therefore reduces to
 
@@ -196,7 +198,7 @@ Because the right-hand side decreases with group size, this sufficient condition
 
 ![Panel B. Representative observations at three alignments.](manuscript_1_assets/figure_1b_representative_profiles.png){width=4.75in}
 
-**Figure 1. Fixed-ICC frontier geometry.** (A) The admissible frontier radius rises from opposing to reinforcing alignment. (B) Representative proposed observations at $c=-1,0,+1$ attain the same target ICC ($\tau=0.80$) but have different profiles. Both panels use the canonical balanced three-group example.
+**Figure 1. Fixed-ICC frontier geometry.** (A) The admissible frontier radius rises from opposing to reinforcing alignment. (B) Representative maximal-displacement proposals at $c=-1,0,+1$ for target ICC $\tau=0.80$. Both panels use the canonical balanced three-group example.
 
 ## Scale-free sequential frontier dynamics
 
@@ -274,7 +276,7 @@ c>0: & A_n\to\infty,&r_n\to\infty.
 \end{array}
 $$
 
-Thus the same sample ICC may be maintained while the between-group offset geometry contracts, approaches a nonzero finite limit, or expands. In particular, **constant ICC is not constant group separation**. Figure 2 illustrates these contrasting trajectories. The formula also provides the basis for the nonlinear-neutrality and stochastic results developed in the next part of the paper.
+The alignment determines whether the group-offset sum of squares contracts to zero, approaches a finite positive limit, or grows without bound under these fixed-alignment policies. Figure 2 illustrates these regimes. The recurrence also provides the basis for the variable-alignment and stochastic results below.
 
 **Remark (exact finite-$n$ structural neutrality).** At each threshold state, there is a unique alignment $c_n^\star\in(-1,0)$ with $m_n(c_n^\star)=1$, given by
 
@@ -486,22 +488,20 @@ Figure 5 illustrates this distinction at the neutral stationary marginal. With a
 
 # Discussion
 
-The results characterize how a single, explicitly defined sample ICC constraint can coexist with different admissible observation profiles and sequential trajectories. The anisotropic frontier makes this distinction visible for a single update; the normalized recurrence shows that it persists when the update is repeated. Preserving the ICC should therefore not be interpreted as preserving between-group separation, frontier radius, or the complete configuration of the observations.
+The fixed-ICC frontier characterizes the maximum admissible increment in within-group sum of squares along each centered proposal direction in the unique-crossing regime. Its anisotropy follows from the interaction between the proposal magnitude and alignment with the current group offsets. Repeated maximal updates induce a scale-free recurrence in which the alignment policy controls the evolution of the group-offset sum of squares.
 
-The nonlinear drift function further distinguishes balance in the selected directions from balance in the evolving structural scale. Under IID alignment, $E[h(C)]$, rather than $E[C]$, determines the long-run polynomial regime. At a neutral marginal drift, short-range two-state Markov dependence leaves the limiting group-offset scale finite and positive but affects its variability.
+The nonlinear drift function identifies structural neutrality through harmonic-time balance for deterministic schedules and expected drift for stochastic alignments. In particular, the expansion induced by nondegenerate mean-zero IID alignments follows from strict convexity, rather than from a positive mean alignment. The stationary-ergodic exponent depends on the marginal alignment law, but a zero exponent alone does not establish convergence. For the neutral two-state Markov policy, the finite positive limiting scale and exact log-scale variance formula distinguish the roles of marginal drift and temporal dependence.
 
-The analysis concerns balanced one-way ANOVA sample ICC, centered proposals, and the unique-crossing threshold-following regime. It does not evaluate downstream inferential performance or generalize to unbalanced groups and other structural measures. Within this scope, it provides an exact account of the geometry and dynamics permitted by a familiar scalar summary.
+The analysis concerns the balanced one-way ANOVA sample ICC, centered proposals, and the unique-crossing threshold-following regime. It does not evaluate downstream inferential performance or generalize to unbalanced groups and other structural measures. Within this scope, the directional frontier and its recurrence provide an exact characterization of how a prescribed statistical constraint governs admissible increments in dispersion and their sequential evolution.
 
 # Code availability
 
 The supporting R package is **`gothamloops.stats`** (https://github.com/mightymetrika/gothamloops.stats). Reproducibility scripts for the figures and stochastic experiments are maintained in the project under `data-raw/manuscript_1_figures.R` and `data-raw/stochastic_alignment_exploration.R`; the integrated manuscript source is `report/manuscript_1_full.Rmd`. A tagged, archived reproducibility release should be identified before submission.
 
 # References
-Anscombe, F. J. (1973). Graphs in statistical analysis. *The American Statistician, 27*(1), 17–21. https://doi.org/10.1080/00031305.1973.10478966
-
 Chatterjee, S., & Firat, A. (2007). Generating data with identical statistics but dissimilar graphics: A follow up to the Anscombe dataset. *The American Statistician, 61*(3), 248–254. https://doi.org/10.1198/000313007X220057
 
-Eldridge, S. M., & Ukoumunne, O. C. (2009). The intra-cluster correlation coefficient in cluster randomized trials: A review of definitions. *International Statistical Review, 77*(3), 378–394. https://doi.org/10.1111/j.1751-5823.2009.00092.x
+Eldridge, S. M., Ukoumunne, O. C., & Carlin, J. B. (2009). The intra-cluster correlation coefficient in cluster randomized trials: A review of definitions. *International Statistical Review, 77*(3), 378–394. https://doi.org/10.1111/j.1751-5823.2009.00092.x
 
 Haslett, S. J., & Govindaraju, K. (2009). Cloning data: Generating datasets with exactly the same multiple linear regression fit. *Australian & New Zealand Journal of Statistics, 51*(4), 499–503. https://doi.org/10.1111/j.1467-842X.2009.00560.x
 
@@ -513,7 +513,7 @@ McGraw, K. O., & Wong, S. P. (1996). Forming inferences about some intraclass co
 
 Shrout, P. E., & Fleiss, J. L. (1979). Intraclass correlations: Uses in assessing rater reliability. *Psychological Bulletin, 86*(2), 420–428. https://doi.org/10.1037/0033-2909.86.2.420
 
-Williams, D. (1991). *Probability with martingales*. Cambridge University Press. https://www.cambridge.org/core/books/probability-with-martingales/B4CFCE0D08930FB46C6E93E775503926
+Williams, D. (1991). *Probability with martingales*. Cambridge University Press. https://doi.org/10.1017/CBO9780511813658
 
 # Appendix A. Derivations for Theorems 1 and 2
 
