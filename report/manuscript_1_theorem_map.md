@@ -10,7 +10,7 @@ The manuscript story is:
 
 ## Main-text theorem hierarchy
 
-### Proposition 1. Exact ICC update geometry
+### Foundational identities. Exact ICC update geometry
 
 For balanced groups and a centered proposal with radius \(r\) and alignment \(c\),
 
@@ -279,6 +279,8 @@ Thus persistence changes the distribution of the limiting structural scale even 
 
 **Notebook sources:** H11 provides the general stationary first-order result; H12 supplies the neutral-boundary Markov result.
 
+**Supporting Proposition 1:** stationary-ergodic first-order growth exponent; this is Proposition 1 in the assembled manuscript. The exact updating formulas are foundational identities rather than a separately numbered proposition.
+
 **Numerical verification:** theoretical and empirical finite-horizon standard deviations agree closely across \(\rho=-0.5,0,0.5,0.8\), while the spread in final \(A\) grows sharply with positive persistence.
 
 ---
@@ -300,7 +302,7 @@ They can appear as lemmas, remarks, appendix derivations, or reproducibility che
 
 ### Section 2: Geometry of a fixed ICC
 
-- Proposition 1: exact update geometry.
+- Foundational identities: exact update geometry.
 - Theorem 1: unique anisotropic ICC frontier.
 - Figure 1: frontier radius versus alignment plus representative observation profiles.
 

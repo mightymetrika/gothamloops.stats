@@ -1,0 +1,160 @@
+---
+title: "Same ICC, Different Geometry"
+subtitle: "Mathematical Framework and Methods — revised working draft"
+output:
+  word_document:
+    reference_docx: manuscript_1_word_reference.docx
+---
+
+# Mathematical Framework and Methods
+
+## Balanced grouped data and the sample ICC
+
+Consider a realized dataset consisting of $G$ groups, with $n$ observations per group. Write $y_{gi}$ for observation $i=1,\ldots,n$ in group $g=1,\ldots,G$, and let
+
+$$
+\begin{gathered}
+\bar y_g=\frac{1}{n}\sum_{i=1}^{n}y_{gi}\\
+\bar y=\frac{1}{G}\sum_{g=1}^{G}\bar y_g
+\end{gathered}
+$$
+
+be the group means and grand mean. Define the vector of centered group means, or **group offsets**, by $\mathbf a=(a_1,\ldots,a_G)^{\mathsf T}$, where $a_g=\bar y_g-\bar y$. The sum of squared group offsets is $A=\|\mathbf a\|^2$. We also write
+
+$$
+\begin{gathered}
+W=\sum_{g=1}^{G}\sum_{i=1}^{n}(y_{gi}-\bar y_g)^2\\
+B=nA
+\end{gathered}
+$$
+
+for the within-group and between-group sums of squares. With $MS_B=B/(G-1)$ and $MS_W=W/[G(n-1)]$, our structural criterion is the realized, balanced one-way ANOVA single-measure ICC:
+
+$$
+\widehat{\mathrm{ICC}}_n
+=\frac{MS_B-MS_W}{MS_B+(n-1)MS_W}\qquad(1)
+$$
+
+This is a *sample estimator* computed from the observed sums of squares, not a population correlation parameter. We retain negative values when the estimator yields them, although the frontier and sequential theory in this manuscript use a positive target $\tau\in(0,1)$. At least two groups and two observations per group are needed to define the estimator. For the full range of alignments considered below, we focus on $G\geq3$, so that the centered proposal space includes directions orthogonal to the group-offset vector. We assume $A>0$ wherever alignment is defined and work with states for which the ICC denominator is positive.
+
+## One new observation per group
+
+We consider the operation of adding one observation to each group while preserving balance. The proposed value for group $g$ is
+
+$$
+x_g=\bar y_g+d_g,
+$$
+
+where $d_g$ is its deviation from that group's *current* mean. Collect the deviations into $\mathbf d=(d_1,\ldots,d_G)^{\mathsf T}$, and denote their mean by $\bar d=G^{-1}\sum_g d_g$. After the update, the group means and group-offset vector become
+
+$$
+\begin{gathered}
+\bar y'_g=\bar y_g+\frac{d_g}{n+1}\\
+\mathbf a'=\mathbf a+\frac{\mathbf d-\bar d\mathbf 1}{n+1}
+\end{gathered}
+$$
+
+The corresponding ANOVA sums of squares obey the exact identities
+
+$$
+\begin{gathered}
+W'=W+\frac{n}{n+1}\|\mathbf d\|^2\\
+B'=(n+1)\left\|\mathbf a+\frac{\mathbf d-\bar d\mathbf 1}{n+1}\right\|^2
+\end{gathered}
+$$
+
+These identities follow from within-group sum-of-squares updating without a probability model and permit successive updates without retaining historical observations.
+
+The principal frontier theory restricts attention to **centered proposals**, defined by $\bar d=0$. This removes a common translation of the proposed deviations and keeps the grand mean unchanged. Let $r=\|\mathbf d\|>0$ be proposal magnitude and define the cosine alignment
+
+$$
+c=\frac{\mathbf a^{\mathsf T}\mathbf d}{\sqrt A\,r}.
+$$
+
+The alignment satisfies $-1\leq c\leq1$. Negative values of $c$ indicate proposals opposing the existing between-group pattern; positive values reinforce it; and $c=0$ denotes orthogonality. For centered proposals, the update identities take the following form:
+
+$$
+\begin{gathered}
+W'=W+\frac{n}{n+1}r^2\qquad(2\mathrm a)\\
+B'=(n+1)A+2\sqrt A\,rc+\frac{r^2}{n+1}\qquad(2\mathrm b)\\
+A'=A+\frac{2\sqrt A\,rc}{n+1}+\frac{r^2}{(n+1)^2}\qquad(2\mathrm c)
+\end{gathered}
+$$
+
+Thus a centered proposal has a low-dimensional **macrostate** $(r,c)$ for the quantities of interest. More than one deviation vector can share this macrostate, but all such vectors produce the same updated $A$, $B$, $W$, and sample ICC. Their individual proposed observations may differ.
+
+## The fixed-ICC frontier
+
+For a prespecified target $\tau$, define the centered ICC frontier of a current state $s$ as
+
+$$
+\mathcal F_{\tau}(s)
+=\left\{\mathbf d:\ \mathbf 1^{\mathsf T}\mathbf d=0,
+\ \widehat{\mathrm{ICC}}_{n+1}(s,\mathbf d)=\tau\right\}.
+$$
+
+Here $\widehat{\mathrm{ICC}}_{n+1}(s,\mathbf d)$ is evaluated **after** adding the proposed observations, with updated group size $n+1$ and the corresponding ANOVA degrees of freedom. The frontier is therefore an equality constraint on the updated sample statistic. When studying the region at or above $\tau$, we additionally distinguish the part connected to the zero-deviation proposal.
+
+For the updated group size, the ICC equality is equivalent to $B'=C_{n,\tau}W'$. Substitution of the centered updates gives a quadratic radial equation, with
+
+$$
+\begin{gathered}
+C_{n,\tau}=\frac{(G-1)(1+n\tau)}{Gn(1-\tau)}\\
+Q_{n,\tau}(r,c)=
+\frac{1-nC_{n,\tau}}{n+1}\,r^2
++2\sqrt A\,c\,r
++\big[(n+1)A-C_{n,\tau}W\big]=0\qquad(3)
+\end{gathered}
+$$
+
+This equation is quadratic in $r$. A direction can have zero, one, or two nonnegative crossings because the updated ICC need not be monotone along a proposal ray. When the zero-radius proposal has updated ICC at least $\tau$, we choose the **first nonnegative boundary crossing reachable from $r=0$ within that connected admissible region**. The results give a sufficient condition for a unique positive crossing in the threshold-following regime. It is then the largest admissible radius *along that direction*, not a global maximum over directions.
+
+The directional construction is meaningful because, for $G\geq3$ and $A>0$, the centered deviation space can realize every cosine alignment in $[-1,1]$. Orientation within the centered subspace determines a representative profile without changing the updated sums of squares.
+
+## Sequential frontier-following
+
+Let $s_t$ denote the state before update $t$, with common group size $n_t$, group-offset sum of squares $A_t$, and within-group sum of squares $W_t$. A **threshold-following sequence** chooses an alignment $c_t$, obtains the frontier radius $r_t$, constructs a centered deviation vector with that magnitude and alignment, and updates the state. The group size increases by one at every step:
+
+$$
+\begin{gathered}
+n_{t+1}=n_t+1\\
+\widehat{\mathrm{ICC}}_{n_{t+1}}(s_{t+1})=\tau
+\end{gathered}
+$$
+
+The initial observed dataset need not itself lie on the target frontier; when a feasible first crossing exists, the first update places the process on $\tau$. Each later proposal is measured relative to the **current** group-offset direction rather than a permanently fixed direction in the original observation coordinates.
+
+To examine whether the process depends on absolute structural scale or only on its changing composition, we use the normalized frontier radius
+
+$$
+z_{n_t}(c_t)=\frac{r_t}{\sqrt{A_t}}\qquad(4)
+$$
+
+and record the multiplicative change $m_{n_t}(c_t)=A_{t+1}/A_t$. Their closed forms, limiting behavior, and implications for structural neutrality are developed in the theoretical results. We distinguish three notions throughout: remaining on the target ICC frontier, holding the group-offset quantity $A_t$ unchanged, and holding the frontier radius unchanged. These are different constraints.
+
+## Deterministic and stochastic alignment designs
+
+We study three forms of directional choice. First, **fixed-alignment sequences** use $c_t=c$ at every step; these isolate the dependence of sequential geometry on direction. Second, **variable-alignment sequences** permit $c_t$ to change deterministically, including opposing/reinforcing schedules and a step-specific policy selected to hold $A_t$ exactly fixed. Third, **stochastic sequences** choose alignment values from a distribution or dependent process, allowing the exact recurrence to be studied under repeated random directional choice.
+
+For independent and identically distributed (IID) alignments, $C_t\sim F$ on $[-1,1]$. We distinguish the ordinary mean alignment $E[C]$ from the mean of the nonlinear asymptotic drift function, $E[h(C)]$, where $h$ is defined from the normalized frontier in the theoretical results. These expectations can differ in sign and do not represent ICC parameters.
+
+For the dependent case, we use a stationary two-state Markov chain with a negative alignment $c_1<0$ and a positive alignment $c_2>0$. Write $I_t=1$ when $C_t=c_2$ and $I_t=0$ otherwise, and let $p=P(I_t=1)$ denote the stationary positive-direction probability. With persistence parameter $\rho$, the transition probabilities are
+
+$$
+\begin{gathered}
+P(I_{t+1}=1\mid I_t=1)=p+\rho(1-p)\\
+P(I_{t+1}=1\mid I_t=0)=p(1-\rho)
+\end{gathered}
+$$
+
+We initialize the process in stationarity and use $\rho$ values giving irreducible, aperiodic chains. This parameterization holds $p$ fixed while changing temporal dependence; in particular, $\mathrm{Corr}(I_t,I_{t+k})=\rho^k$. The special neutral-boundary examples choose $p$ to satisfy $E[h(C)]=0$. That condition concerns **asymptotic drift neutrality** and does not require the expected structural change at every finite step to vanish. Here $\rho$ describes Markov persistence, whereas $\tau$ denotes the target ICC.
+
+## Computational illustrations and numerical checks
+
+The reproducible illustrations begin with three balanced groups: group A contains $(1,2,3)$, group B $(4,5,6)$, and group C $(7,8,9)$. The initial state has $G=3$, $n=3$, group offsets $(-3,0,3)$, $A=18$, $B=54$, $W=6$, and $\widehat{\mathrm{ICC}}_3=26/29$. We use $\tau=0.80$ solely as an illustrative target. The static display evaluates frontier radii over a grid of alignments and constructs representative profiles at $c=-1,0,1$.
+
+For sequential analyses, a first centered update at $c=0$ brings the illustrative dataset to $\tau$ at group size four. Fixed-alignment displays then compare 50 further updates, including an exact step-specific $A$-neutral policy. To examine stochastic regimes, the same-mean IID examples use 5,000 updates and 400 simulated paths per distribution; the neutral two-state Markov examples use 5,000 updates and 800 paths per persistence setting. We summarize log-growth exponents and final $A_N/A_0$ ratios; the Markov experiment also reports empirical standard deviations and central 95% ranges. These 95% ranges are descriptive simulation quantiles, not confidence intervals for a population parameter.
+
+We compute proposed updates analytically and check the reported ICC using the balanced ANOVA formula with updated degrees of freedom. Closed-form predictions are compared with the exact recurrence and, where relevant, the package's direct sequential update. Reproducible code for the displays and stochastic calculations is maintained in `data-raw/manuscript_1_figures.R` and `data-raw/stochastic_alignment_exploration.R`, respectively; the review document is `report/manuscript_1_figures.Rmd`.
+
+No Gaussian outcome distribution, random-effects sampling model, or inferential test is required for the algebraic updates. Unbalanced groups, noncentered frontiers, other structural criteria, and downstream inference remain outside this manuscript.

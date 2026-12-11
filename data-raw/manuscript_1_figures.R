@@ -617,7 +617,7 @@ build_manuscript_1_displays <- function(
     type = "l",
     lwd = 2,
     xlab = "Alignment, c",
-    ylab = "Asymptotic Gotham drift, h(c)",
+    ylab = "Asymptotic drift, h(c)",
     main = "Nonlinear drift makes directional balance structurally expansive"
   )
 
@@ -659,22 +659,6 @@ build_manuscript_1_displays <- function(
     0,
     pch = 18,
     cex = 1.15
-  )
-
-  graphics::text(
-    0,
-    raw_balanced_drift,
-    labels = "equal-frequency average",
-    pos = 3,
-    cex = 0.78
-  )
-
-  graphics::text(
-    neutral_mean_alignment,
-    0,
-    labels = "neutral weighted average",
-    pos = 1,
-    cex = 0.78
   )
 
   graphics::legend(

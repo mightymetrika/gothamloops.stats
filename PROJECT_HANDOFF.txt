@@ -1,8 +1,8 @@
 gothamloops.stats PROJECT HANDOFF
 ================================
-Updated: 2026-10-09
-Handoff version: v6
-Purpose: manuscript-construction checkpoint after theory freeze through H12 and review of the five core manuscript displays. The ICC manuscript story and display sequence are now fixed; the next phase is focused literature positioning and drafting.
+Updated: 2026-10-16
+Handoff version: v7
+Purpose: manuscript-writing checkpoint after completing the first focused literature/positioning review and a preliminary Introduction draft. The ICC theory remains frozen through H12; the next task is critical review and refinement of positioning/Introduction, not new theory.
 
 PROJECT
 -------
@@ -199,6 +199,11 @@ Manuscript-scoping / construction files:
   report/manuscript_1_figures.Rmd
   report/manuscript_1_figures.docx
   report/manuscript_1_display_decisions.md
+  report/manuscript_1_literature_positioning.md
+  report/manuscript_1_introduction.Rmd
+  report/manuscript_1_introduction.docx
+  report/manuscript_1_references.bib
+  report/manuscript_1_word_reference.docx
   data-raw/manuscript_1_figures.R
 
 The hypothesis report remains an exploratory derivation notebook. The scope, theorem map, and display-decision files now control Manuscript 1 and should be treated as anti-scope-creep guardrails.
@@ -1051,34 +1056,27 @@ Do NOT reopen theory on the basis of the display review.
 
 NEXT MANUSCRIPT PHASE
 ---------------------
-Theory discovery is complete through H12, theorem consolidation is complete, and the core display set has been reviewed.
+A first focused literature and positioning review and a first Introduction draft were prepared on 2026-10-16:
 
-The next task is a FOCUSED LITERATURE / POSITIONING REVIEW.
+  report/manuscript_1_literature_positioning.md
+  report/manuscript_1_introduction.Rmd
+  report/manuscript_1_introduction.docx
+  report/manuscript_1_references.bib
 
-The literature review should answer only manuscript-relevant questions:
+Key literature finding:
+  Generic "same summary statistic, different datasets" arguments and constrained-data-generation methods are established prior art (Anscombe 1973; Chatterjee and Firat 2007; Matejka and Fitzmaurice 2017; Haslett and Govindaraju 2009).
 
-  1. How has ICC traditionally been interpreted as a summary of clustered / grouped dependence?
+Preferred contribution statement:
+  characterize the exact directional sample-ICC frontier for centered additions to balanced groups, and derive its deterministic and stochastic sequential dynamics.
 
-  2. What literature discusses the fact that a scalar dependence or variance-component summary does not uniquely determine the underlying joint data geometry?
+Terminology:
+  always specify the realized balanced one-way ANOVA sample ICC estimator; do not claim a population variance ratio or all ICC forms are invariant.
 
-  3. What existing work is closest to the manuscript's frontier / constrained-geometry viewpoint?
+The next work is critical editorial and scientific review of the literature positioning memo and the Introduction draft. Confirm the novelty statement is appropriately modest, and make only the edits necessary to tell the five-result manuscript story clearly. Then draft Methods/Results from the frozen theorem map.
 
-  4. What existing work is closest to the sequential / stochastic recurrence viewpoint?
+Journal home remains open. Statistical Papers is a plausible initial methodological target; The American Statistician may fit a shorter more accessible presentation. See memo for tradeoffs.
 
-  5. Which terminology will make the contribution legible to statistical-methodology readers without overclaiming novelty?
-
-  6. What journals or methodological audiences are plausible homes for the paper?
-
-After positioning is clear:
-
-  - draft the Introduction around "Same ICC, Different Geometry";
-  - draft Methods / Results around the five-result theorem hierarchy;
-  - move proof detail and reproducibility checks to appendix / supplement.
-
-Default stopping rule:
-  NO H13.
-
-Do not broaden to other structural criteria, unbalanced groups, spatial loops, KPZ, or downstream inferential simulations in Manuscript 1.
+Do not add H13, other structure criteria, spatial geometry, or inferential simulations.
 
 
 LATER SIMULATION PROGRAM
@@ -1120,9 +1118,11 @@ Do not divert into these spatial branches until the statistical framework's next
 
 GIT / CHECKPOINT STATUS
 -----------------------
-Last confirmed pushed checkpoint:
+Last pushed checkpoint explicitly confirmed in conversation:
 
   c12451f  Freeze Manuscript 1 theory through H12
+
+Subsequent display checkpoint may have been pushed; check local git status and log before any new commit.
 
 At that checkpoint:
 
@@ -1220,5 +1220,94 @@ Display status:
   Figure 1A/1B, Figure 2, Figure 3, Figure/Table 4, and Figure/Table 5 all earn a place in the manuscript story. No new theorem is needed.
 
 Immediate next task:
-  conduct the focused literature / positioning review, then begin drafting the Introduction and theorem/results narrative. Do not add H13 by default.
+  review and refine the completed focused literature positioning memo and initial Introduction draft, then write Methods/Results from the frozen five-theorem map. No H13 by default.
+
+============================================================
+LATEST MANUSCRIPT 1 CHECKPOINT - 2026-12-11
+============================================================
+This dated checkpoint SUPERSEDES earlier "next step" and manuscript-status
+notes elsewhere in PROJECT_HANDOFF.txt. Earlier mathematics, research history,
+and package instructions remain valid unless explicitly superseded below.
+
+MILESTONE
+---------
+Manuscript 1, working title "Same ICC, Different Geometry", has a single
+integrated, reviewer-reconciled manuscript with five main theorems,
+Proposition 1 (stationary-ergodic exponent), Figures 1-5, two comparison
+tables, references, Discussion, and Appendices A-B.
+
+The accepted current files are:
+  report/manuscript_1_full.Rmd                   (editable source)
+  report/manuscript_1_full.docx                  (matching Word draft)
+  report/manuscript_1_review_reconciliation.md  (18-item review record)
+  report/manuscript_1_theorem_map.md            (five-theorem outline)
+  report/manuscript_1_assets/                    (figures, CSVs, table images)
+  data-raw/manuscript_1_figures.R               (reproducible figure workflow)
+
+The latest manuscript reconciliation was supplied in
+  gothamloops_stats_manuscript1_full_review_reconciled_v2.zip
+and the user confirmed that this ZIP was extracted into the repository.
+This does NOT itself confirm a Git commit or remote push.
+
+IMPORTANT REVIEW RESOLUTIONS
+----------------------------
+- Corrected the orphaned "Proposition 2" to Proposition 1.
+- Reinstated the previously established exact finite-n structurally neutral
+  alignment after Theorem 2, with an admissibility argument in Appendix A.5.
+  This supports the plotted exact neutral policy in Figure 2.
+- Defined the three IID distributions in the main manuscript so the same-mean
+  comparisons in Figure 4/Table 1 are reproducible.
+- Justified bounded nonconvergent harmonic drift using an explicit block
+  construction in Appendix B.1.
+- Named the relevant independent-series and L2 martingale convergence tools.
+- Renamed Figure 3's y-axis to "Asymptotic drift, h(c)".
+- Named the gothamloops.stats package in Code availability and retained the
+  actual repository URL; no archived release DOI is claimed yet.
+- Removed redundant caveats, kept the sample-ICC versus population parameter
+  distinction where needed, and retained precise log-scale interpretations.
+- Reconciliation preserved the scientific scope: balanced one-way sample ICC,
+  centered proposals, unique-positive-crossing threshold-hugging regime.
+
+PROOF / SOFTWARE STATUS
+-----------------------
+The internal proof audit previously found no fatal contradictions and made
+precision corrections for zero within-group SS, neutral harmonic-time shares,
+nondegenerate IID radius behavior, and the dependent weighted-series proof.
+This is not external mathematical peer review.
+
+No package-facing R/ code was changed by the latest manuscript assembly or
+reconciliation. Last reported devtools::check() baseline is 2026-10-09:
+  0 errors, 0 warnings, 0 notes; 285 tests at the earlier package baseline.
+Do not claim a newer R CMD check unless it is actually run.
+
+GIT CHECKPOINT
+--------------
+Last CONFIRMED earlier Git state was pushed commit
+  c12451f  Freeze Manuscript 1 theory through H12.
+More recent Git changes may exist; obtain the actual checkpoint using
+  git status --short
+  git log -3 --oneline --decorate
+before inferring hashes or cleanliness.
+
+Before committing the current manuscript, stage only relevant tracked updates
+and manuscript-related untracked files. Do NOT stage .Rhistory or RStudio
+session files. Confirm the staged diff with git diff --cached --check and
+--stat before commit, then push with the authorized mightymetrika GitHub
+identity (the mncube identity previously received HTTP 403).
+
+NEXT PHASE - SUBMISSION PREPARATION
+-----------------------------------
+1. Draft and reconcile a concise abstract from the assembled manuscript.
+2. Seek independent review of the stochastic convergence / Markov variance
+   proofs, particularly Appendix B.5, before submission.
+3. Select journal and adapt the manuscript format and references.
+4. Prepare a stable reproducibility release of the R package and analysis
+   scripts with a tagged source revision and, if available, archival DOI.
+5. Verify figures, editable tables, reproducibility instructions, bibliography,
+   equation numbering, author metadata and final Word/PDF render.
+
+NO H13. No new structural criteria, unbalanced groups, spatial loops, KPZ,
+or downstream inference simulations for Manuscript 1 absent a concrete
+manuscript-critical gap. Retain the ICC-only five-theorem story.
+============================================================
 

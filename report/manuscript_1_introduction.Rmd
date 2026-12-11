@@ -1,0 +1,41 @@
+---
+title: "Same ICC, Different Geometry"
+subtitle: "Manuscript 1 — Introduction, revised draft"
+output:
+  word_document:
+    reference_docx: manuscript_1_word_reference.docx
+---
+
+# Introduction
+
+How far can a new set of observations depart from an existing dataset while preserving a selected measure of its structure? This question arises whenever variation is desirable but unconstrained variation is not. One might seek new configurations that depart from familiar observations without abandoning a specified degree of similarity among groups. Yet holding a numerical summary fixed does not necessarily preserve the more detailed configuration that the summary describes. The distinction becomes important when the goal is not only to compare datasets but also to construct new observations subject to an explicit structural constraint.
+
+For grouped data, a familiar summary is the intraclass correlation coefficient (ICC). In reliability research, ICCs quantify agreement or consistency under particular measurement designs, whereas in studies involving clustered observations they characterize aspects of within-group dependence relevant to study design and analysis. Different ICC formulations have different interpretations, and the selected model and estimator must be specified (Shrout & Fleiss, 1979; McGraw & Wong, 1996; Eldridge & Ukoumunne, 2009; Koo & Li, 2016). Even after one formulation has been fixed, however, a particular ICC value constrains a relationship between sources of variation rather than uniquely identifying the observations themselves.
+
+The general phenomenon that distinct datasets can share statistical summaries is well known. Anscombe (1973) illustrated it through datasets with similar numerical summaries and markedly different graphical patterns. Subsequent work constructed alternative datasets with matching statistics or regression fits (Chatterjee & Firat, 2007; Haslett & Govindaraju, 2009; Matejka & Fitzmaurice, 2017). These contributions motivate looking beyond a summary value, but our concern is more specific: rather than searching generally for alternative datasets with matching statistics, we examine the geometry of *possible additions to an existing grouped dataset* when an explicitly defined sample ICC is constrained.
+
+Consider $G$ groups containing $n$ observations each. We add one observation to every group and express those proposed values as deviations from the current group means. For centered proposals, two quantities describe the essential directional geometry: the Euclidean magnitude of the deviations and their alignment with the existing vector of centered group means. We ask how far proposals can move along a selected direction while attaining a prescribed updated ICC, and what happens when such additions are repeated. We call the set of proposals that attain a target sample ICC value $\tau$ an **ICC frontier**. The analysis concerns the realized balanced one-way analysis-of-variance (ANOVA) single-measure ICC estimator, not a population variance-component parameter.
+
+The first part of the paper characterizes this frontier. We derive exact update relationships and establish conditions under which each direction has a unique positive frontier radius. The resulting frontier is directionally asymmetric: opposing and reinforcing directions permit different magnitudes of displacement even when the updated ICC is identical. The second part asks how group geometry changes when successive additions are selected on the frontier. A normalized recurrence provides a tractable description of this process and reveals that retaining the same ICC does not imply retaining a fixed amount of between-group separation. It also distinguishes ordinary directional balance from *structural neutrality*.
+
+The final part considers random sequences of proposal directions. We characterize the long-run behavior induced by independent alignments and then examine what changes when directions exhibit temporal dependence. The principal distinction is between the distributional features that govern systematic structural growth or contraction and the dependence features that govern variability when the process is structurally neutral. These results extend the geometric question from a single constrained update to the behavior of an entire sequence of constrained updates.
+
+Our aim is not to replace the ICC or to assess the inferential performance of clustered-data estimators. Instead, we use one precisely specified sample ICC to study what a structural summary constrains, what it leaves free, and how those freedoms accumulate under repeated updates. We first present the frontier geometry, then its sequential and neutral behavior, and finally its stochastic dynamics. Throughout, the premise is intentionally limited: *preserving an ICC is not the same as preserving every aspect of the underlying grouping structure.*
+
+# References
+
+Anscombe, F. J. (1973). Graphs in statistical analysis. *The American Statistician, 27*(1), 17–21. https://doi.org/10.1080/00031305.1973.10478966
+
+Chatterjee, S., & Firat, A. (2007). Generating data with identical statistics but dissimilar graphics: A follow up to the Anscombe dataset. *The American Statistician, 61*(3), 248–254. https://doi.org/10.1198/000313007X220057
+
+Eldridge, S. M., & Ukoumunne, O. C. (2009). The intra-cluster correlation coefficient in cluster randomized trials: A review of definitions. *International Statistical Review, 77*(3), 378–394. https://doi.org/10.1111/j.1751-5823.2009.00092.x
+
+Haslett, S. J., & Govindaraju, K. (2009). Cloning data: Generating datasets with exactly the same multiple linear regression fit. *Australian & New Zealand Journal of Statistics, 51*(4), 499–503. https://doi.org/10.1111/j.1467-842X.2009.00560.x
+
+Koo, T. K., & Li, M. Y. (2016). A guideline of selecting and reporting intraclass correlation coefficients for reliability research. *Journal of Chiropractic Medicine, 15*(2), 155–163. https://doi.org/10.1016/j.jcm.2016.02.012
+
+Matejka, J., & Fitzmaurice, G. (2017). Same stats, different graphs: Generating datasets with varied appearance and identical statistics through simulated annealing. In *Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems* (pp. 1290–1294). ACM. https://doi.org/10.1145/3025453.3025912
+
+McGraw, K. O., & Wong, S. P. (1996). Forming inferences about some intraclass correlation coefficients. *Psychological Methods, 1*(1), 30–46. https://doi.org/10.1037/1082-989X.1.1.30
+
+Shrout, P. E., & Fleiss, J. L. (1979). Intraclass correlations: Uses in assessing rater reliability. *Psychological Bulletin, 86*(2), 420–428. https://doi.org/10.1037/0033-2909.86.2.420
