@@ -1,0 +1,876 @@
+\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\newtheorem{gltheorem}{Theorem}
+\newtheorem{glproposition}{Proposition}
+\newtheorem*{glcorollary}{Corollary 3A}
+\newtheorem*{glremark}{Remark}
+\raggedbottom
+\begin{document}
+\title{Directional Geometry and Stochastic Dynamics of an Intraclass Correlation Frontier}
+\author*[1]{\fnm{Mackson} \sur{Ncube}}\email{macksonncube.stats@gmail.com}
+\affil*[1]{\orgname{mightymetrika, LLC}, \orgaddress{\city{Berkeley}, \state{California}, \country{USA}}}
+\abstract{We investigate the extent to which observations can depart from their group means under a fixed intraclass correlation (ICC) constraint, and how repeated maximal departures along selected directions shape the evolving group structure. For balanced grouped data and the one-way analysis of variance (ANOVA) single-measure sample ICC, we establish conditions under which centered additions of one observation per group have a unique positive frontier radius in every direction. The radius increases strictly with alignment to the current centered group means. Repeated frontier-following updates admit an exact scale-free recurrence for the sum of squared group offsets. Its nonlinear directional drift distinguishes directional balance from structural neutrality. Under independent and identically distributed alignments, the expected drift determines the almost-sure power-law growth exponent, and every nondegenerate mean-zero alignment distribution induces expansion. The exponent extends to stationary ergodic alignments. For stationary two-state Markov alignments with strictly positive transition probabilities and neutral marginal drift, the group-offset sum of squares converges almost surely to a finite positive limit. At a fixed stationary marginal, temporal persistence affects the variance of the log structural ratio without changing its expectation. Reproducible numerical experiments illustrate these results.}
+\keywords{Intraclass correlation coefficient, constrained data generation, directional geometry, stochastic recurrence, structural neutrality}
+\maketitle
+\noindent ORCID: \url{https://orcid.org/0009-0001-2826-7490}\par
+
+\section{Introduction}\label{introduction}
+
+We investigate the extent to which observations can depart from their group means under a fixed intraclass correlation (ICC) constraint, and how repeated maximal departures along selected directions shape the evolving group structure. In reliability research, ICCs quantify agreement or consistency under particular measurement designs \citep{ShroutFleiss1979,McGrawWong1996}; in clustered studies, they describe aspects of within-group dependence relevant to study design and analysis \citep{Eldridge2009}. Different ICC formulations have different interpretations, making specification of the measurement design, model, and estimator important \citep{KooLi2016}.
+
+Previous approaches to constrained data generation include genetic-algorithm searches for alternative datasets with matching summary statistics \citep{ChatterjeeFirat2007}, exact constructions preserving multiple regression fits \citep{HaslettGovindaraju2009}, and simulated annealing using successive perturbations of individual observations \citep{MatejkaFitzmaurice2017}. Our approach instead derives an analytic directional boundary for additions to an existing grouped dataset and studies the dynamics induced by repeatedly following that boundary.
+
+Consider \(G\) groups containing \(n\) observations each. We add one observation to every group and express the proposed values as deviations from the current group means. The increase in the within-group sum of squares is proportional to the squared Euclidean magnitude of these deviations. For centered proposals, the directional geometry is described by this magnitude and the alignment with the current vector of centered group means. We call the set of proposals attaining a target sample ICC value \(\tau\) an \textbf{ICC frontier}. The analysis concerns the realized balanced one-way analysis-of-variance (ANOVA) single-measure ICC estimator, not a population variance-component parameter.
+
+We first establish conditions under which each direction has a unique positive frontier radius, characterizing the maximum admissible increase in within-group dispersion along that direction subject to the updated ICC being at least the target. We then derive an exact scale-free recurrence for the group-offset sum of squares under successive frontier-following updates. The recurrence yields contrasting structural growth regimes and distinguishes ordinary directional balance from \emph{structural neutrality}.
+
+Finally, we characterize the stochastic growth exponent under independent and stationary ergodic alignments. For a neutral two-state Markov alignment process, we examine convergence and the effect of temporal dependence on log-scale variability at a fixed stationary marginal. Together, these results connect single-update geometry to the long-run behavior of constrained sequential updates.
+
+\section{Mathematical Framework and Methods}\label{mathematical-framework-and-methods}
+
+\subsection{Balanced grouped data and the sample ICC}\label{balanced-grouped-data-and-the-sample-icc}
+
+Consider a realized dataset consisting of \(G\) groups, with \(n\) observations per group. Write \(y_{gi}\) for observation \(i = 1,\ldots,n\) in group \(g = 1,\ldots,G\), and let
+
+\[\begin{matrix}
+{\bar{y}}_{g} = \frac{1}{n}\sum_{i = 1}^{n}y_{gi} \\
+\bar{y} = \frac{1}{G}\sum_{g = 1}^{G}{\bar{y}}_{g}
+\end{matrix}\]
+
+be the group means and grand mean. Define the vector of centered group means, or \textbf{group offsets}, by \(\mathbf{a} = \left( a_{1},\ldots,a_{G} \right)^{\mathsf{T}}\), where \(a_{g} = {\bar{y}}_{g} - \bar{y}\). The sum of squared group offsets is \(A = \parallel \mathbf{a} \parallel^{2}\). We also write
+
+\[\begin{matrix}
+W = \sum_{g = 1}^{G}{\sum_{i = 1}^{n}\left( y_{gi} - {\bar{y}}_{g} \right)^{2}} \\
+B = nA
+\end{matrix}\]
+
+for the within-group and between-group sums of squares. With \(MS_{B} = B/(G - 1)\) and \(MS_{W} = W/\left[ G(n - 1) \right]\), our structural criterion is the realized, balanced one-way ANOVA single-measure ICC:
+
+\begin{equation*}
+{\widehat{ICC}}_{n} = \frac{MS_{B} - MS_{W}}{MS_{B} + (n - 1)MS_{W}}
+\tag{1}\label{eq:1}
+\end{equation*}
+
+This is a \emph{sample estimator} computed from the observed sums of squares, not a population correlation parameter. We retain negative values when the estimator yields them, although the frontier and sequential theory in this manuscript use a positive target \(\tau \in (0,1)\). At least two groups and two observations per group are needed to define the estimator. For the full range of alignments considered below, we focus on \(G \geq 3\), so that the centered proposal space includes directions orthogonal to the group-offset vector. We assume \(A > 0\) wherever alignment is defined and work with states for which the ICC denominator is positive.
+
+\subsection{One new observation per group}\label{one-new-observation-per-group}
+
+We consider the operation of adding one observation to each group while preserving balance. The proposed value for group \(g\) is
+
+\[x_{g} = {\bar{y}}_{g} + d_{g},\]
+
+where \(d_{g}\) is its deviation from that group's \emph{current} mean. Collect the deviations into \(\mathbf{d} = \left( d_{1},\ldots,d_{G} \right)^{\mathsf{T}}\), and denote their mean by \(\bar{d} = G^{- 1}\sum_{g}^{}d_{g}\). After the update, the group means and group-offset vector become
+
+\[\begin{matrix}
+\bar{y}\prime_{g} = {\bar{y}}_{g} + \frac{d_{g}}{n + 1} \\
+\mathbf{a}\prime = \mathbf{a} + \frac{\mathbf{d} - \bar{d}\mathbf{1}}{n + 1}
+\end{matrix}\]
+
+The corresponding ANOVA sums of squares obey the exact identities
+
+\[\begin{matrix}
+W\prime = W + \frac{n}{n + 1} \parallel \mathbf{d} \parallel^{2} \\
+B\prime = (n + 1)\left. \parallel\mathbf{a} + \frac{\mathbf{d} - \bar{d}\mathbf{1}}{n + 1} \right.\parallel^{2}
+\end{matrix}\]
+
+These identities follow from within-group sum-of-squares updating without a probability model and permit successive updates without retaining historical observations.
+
+The principal frontier theory restricts attention to \textbf{centered proposals}, defined by \(\bar{d} = 0\). This removes a common translation of the proposed deviations and keeps the grand mean unchanged. Let \(r = \parallel \mathbf{d} \parallel > 0\) be proposal magnitude and define the cosine alignment
+
+\[c = \frac{\mathbf{a}^{\mathsf{T}}\mathbf{d}}{\sqrt{A}\, r}.\]
+
+The alignment satisfies \(- 1 \leq c \leq 1\). Negative values of \(c\) indicate proposals opposing the existing between-group pattern; positive values reinforce it; and \(c = 0\) denotes orthogonality. For centered proposals, the update identities take the following form:
+
+\begin{gather*}
+W\prime = W + \frac{n}{n + 1}r^{2}\tag{2a}\\
+B\prime = (n + 1)A + 2\sqrt{A}\, rc + \frac{r^{2}}{n + 1}\tag{2b}\\
+A\prime = A + \frac{2\sqrt{A}\, rc}{n + 1} + \frac{r^{2}}{(n + 1)^{2}}\tag{2c}
+\end{gather*}
+
+Thus a centered proposal has a low-dimensional \textbf{macrostate} \((r,c)\) that determines the updated \(A\), \(B\), \(W\), and sample ICC. By Equation (2a), the increment in within-group sum of squares is strictly increasing in \(r>0\). Maximizing the admissible radius along a direction therefore maximizes that increment along the same direction.
+
+\subsection{The fixed-ICC frontier}\label{the-fixed-icc-frontier}
+
+For a prespecified target \(\tau\), define the centered ICC frontier of a current state \(s\) as
+
+\[\mathcal{F}_{\tau}(s) = \left\{ \mathbf{d}:\ \mathbf{1}^{\mathsf{T}}\mathbf{d} = 0,\ {\widehat{ICC}}_{n + 1}\left( s,\mathbf{d} \right) = \tau \right\}.\]
+
+Here \({\widehat{ICC}}_{n + 1}\left( s,\mathbf{d} \right)\) is evaluated \textbf{after} adding the proposed observations, with updated group size \(n + 1\) and the corresponding ANOVA degrees of freedom. The frontier is therefore an equality constraint on the updated sample statistic. When studying the region at or above \(\tau\), we additionally distinguish the part connected to the zero-deviation proposal.
+
+For the updated group size, the ICC equality is equivalent to \(B\prime = C_{n,\tau}W\prime\). Substitution of the centered updates gives a quadratic radial equation, with
+
+\begin{equation*}
+\begin{matrix}
+C_{n,\tau} = \frac{(G - 1)(1 + n\tau)}{Gn(1 - \tau)} \\
+Q_{n,\tau}(r,c) = \frac{1 - nC_{n,\tau}}{n + 1}\, r^{2} + 2\sqrt{A}\, c\, r + \left[ (n + 1)A - C_{n,\tau}W \right] = 0
+\end{matrix}
+\tag{3}\label{eq:3}
+\end{equation*}
+
+The radial polynomial has degree at most two. Unless it vanishes identically, a direction can have zero, one, or two nonnegative equality points; in the identically zero case, every radius satisfies the equality. The maximal-radius construction below is restricted to the strict unique-crossing regime, in which the zero-radius proposal has updated ICC strictly above \(\tau\) and a unique positive crossing bounds the admissible ray. That crossing gives the largest admissible radius \emph{along that direction}, not a global maximum over directions.
+
+The directional construction is meaningful because, for \(G \geq 3\) and \(A > 0\), the centered deviation space can realize every cosine alignment in \([ - 1,1]\). Orientation within the centered subspace determines a representative profile without changing the updated sums of squares.
+
+\subsection{Sequential frontier-following}\label{sequential-frontier-following}
+
+Let \(s_{t}\) denote the state before update \(t\), with common group size \(n_{t}\), group-offset sum of squares \(A_{t}\), and within-group sum of squares \(W_{t}\). A \textbf{threshold-following sequence} chooses an alignment \(c_{t}\), obtains the frontier radius \(r_{t}\), constructs a centered deviation vector with that magnitude and alignment, and updates the state. The group size increases by one at every step:
+
+\[\begin{matrix}
+n_{t + 1} = n_{t} + 1 \\
+{\widehat{ICC}}_{n_{t + 1}}\left( s_{t + 1} \right) = \tau
+\end{matrix}\]
+
+The initial observed dataset need not itself lie on the target frontier; when the strict unique-crossing conditions hold, the first update places the process on \(\tau\). Each later proposal is measured relative to the \textbf{current} group-offset direction rather than a permanently fixed direction in the original observation coordinates.
+
+To examine whether the process depends on absolute structural scale or only on its changing composition, we use the normalized frontier radius
+
+\begin{equation*}
+z_{n_{t}}\left( c_{t} \right) = \frac{r_{t}}{\sqrt{A_{t}}}
+\tag{4}\label{eq:4}
+\end{equation*}
+
+and record the multiplicative change \(m_{n_{t}}\left( c_{t} \right) = A_{t + 1}/A_{t}\). Their closed forms, limiting behavior, and implications for structural neutrality are developed in the theoretical results. We distinguish three notions throughout: remaining on the target ICC frontier, holding the group-offset quantity \(A_{t}\) unchanged, and holding the frontier radius unchanged. These are different constraints.
+
+\subsection{Deterministic and stochastic alignment designs}\label{deterministic-and-stochastic-alignment-designs}
+
+We study three forms of directional choice. First, \textbf{fixed-alignment sequences} use \(c_{t} = c\) at every step; these isolate the dependence of sequential geometry on direction. Second, \textbf{variable-alignment sequences} permit \(c_{t}\) to change deterministically, including opposing/reinforcing schedules and a step-specific policy selected to hold \(A_{t}\) exactly fixed. Third, \textbf{stochastic sequences} choose alignment values from a distribution or dependent process, allowing the exact recurrence to be studied under repeated random directional choice.
+
+For independent and identically distributed (IID) alignments, \(C_{t} \sim F\) on \([ - 1,1]\). We distinguish the ordinary mean alignment \(E[ C]\) from the mean of the nonlinear asymptotic drift function, \(E\left[ h(C) \right]\), where \(h\) is defined from the normalized frontier in the theoretical results. These expectations can differ in sign.
+
+For the dependent case, we use a stationary two-state Markov chain with a negative alignment \(c_{1} < 0\) and a positive alignment \(c_{2} > 0\). Write \(I_{t} = 1\) when \(C_{t} = c_{2}\) and \(I_{t} = 0\) otherwise, and let \(p = P\left( I_{t} = 1 \right)\) denote the stationary positive-direction probability. With persistence parameter \(\rho\), the transition probabilities are
+
+\[\begin{matrix}
+P\left( I_{t + 1} = 1 \mid I_{t} = 1 \right) = p + \rho(1 - p) \\
+P\left( I_{t + 1} = 1 \mid I_{t} = 0 \right) = p(1 - \rho)
+\end{matrix}\]
+
+We initialize the process in stationarity and use \(\rho\) values giving irreducible, aperiodic chains. This parameterization holds \(p\) fixed while changing temporal dependence; in particular, \(Corr\left( I_{t},I_{t + k} \right) = \rho^{k}\). The special neutral-boundary examples choose \(p\) to satisfy \(E\left[ h(C) \right] = 0\). That condition concerns \textbf{asymptotic drift neutrality} and does not require the expected structural change at every finite step to vanish. Here \(\rho\) describes Markov persistence (distinct from its local use for the current sample ICC in Theorem 1 and Appendix A.1); \(\tau\) denotes the target ICC throughout.
+
+\subsection{Computational illustrations and numerical checks}\label{computational-illustrations-and-numerical-checks}
+
+The reproducible illustrations begin with three balanced groups: group A contains \((1,2,3)\), group B \((4,5,6)\), and group C \((7,8,9)\). The initial state has \(G = 3\), \(n = 3\), group offsets \(( - 3,0,3)\), \(A = 18\), \(B = 54\), \(W = 6\), and \({\widehat{ICC}}_{3} = 26/29\). We use \(\tau = 0.80\) solely as an illustrative target. The static display evaluates frontier radii over a grid of alignments and constructs representative profiles at \(c = - 1,0,1\).
+
+For sequential analyses, a first centered update at \(c = 0\) brings the illustrative dataset to \(\tau\) at group size four. Fixed-alignment displays then compare 50 further updates, including an exact step-specific \(A\)-neutral policy. The three IID alignment distributions are: \textbf{narrow negative}, \(C\in\{-0.15,-0.05\}\) with probabilities \((0.50,0.50)\); \textbf{moderate mixed}, \(C\in\{-0.50,+0.50\}\) with probabilities \((0.60,0.40)\); and \textbf{wide mixed}, \(C\in\{-1,+1\}\) with probabilities \((0.55,0.45)\). Each has \(E[C]=-0.10\). The IID comparisons use 5,000 updates and 400 independent paths per distribution; the neutral two-state Markov comparisons use 5,000 updates and 800 paths per persistence setting. We summarize log-growth exponents and final \(A_N/A_{n_0}\) ratios; the Markov experiment also reports empirical standard deviations and central 95\% simulation ranges. These ranges are descriptive simulation quantiles, not inferential confidence intervals.
+
+We compute proposed updates analytically and check the reported ICC using the balanced ANOVA formula with updated degrees of freedom. Closed-form predictions are compared with the exact recurrence and, where relevant, direct sequential updates from the R package \texttt{gothamloops.stats}. The algebraic updating identities do not require a Gaussian or random-effects sampling model.
+
+\subsection{Research origins and use of artificial intelligence}\label{research-origins-and-use-of-artificial-intelligence}
+
+The motivating concept for this research originated from the author's consideration of a practical problem: introducing novelty into everyday walking routes while retaining familiarity with the surrounding environment. This led to a broader interest in maximizing heterogeneity subject to the preservation of a structural constraint.
+
+The author explored this concept through mathematical reasoning and the development of Gotham Loops (\url{https://github.com/randomplayables/gothamloops}), a probability-based game with both a physical version using coin tosses and a computational implementation. The game was also designed as a citizen-science activity in which gameplay generates data for investigating relationships among route variability, the retention of spatial grouping structure, and game performance. The present manuscript develops a separate statistical formulation of the underlying concept through a prescribed intraclass correlation constraint; it does not analyze gameplay data.
+
+Generative artificial intelligence, principally ChatGPT (OpenAI), enabled the author to explore the mathematical implications of this concept more fully. Its assistance included mathematical formalization, derivation and proof development, computational implementation, numerical verification, critical assessment of mathematical arguments, and manuscript preparation. The author directed the research questions, scope, and development of the work. The mathematical arguments are presented explicitly, and the computational results are supported by reproducible source code. The author takes full responsibility for the accuracy, originality, and integrity of the final manuscript.
+
+\section{Theoretical Results}\label{theoretical-results}
+
+The first two results characterize the observation-space frontier of the balanced one-way sample ICC and the dynamics obtained by repeatedly updating on that frontier. We use the notation of the Mathematical Framework and Methods section. In particular, \(G\geq3\), the group-offset sum of squares is \(A=\|\mathbf a\|^2>0\), \(W\) is the within-group sum of squares, and \(n\) is the common group size \emph{before} an update. Proposed deviation vectors are centered and have radius \(r\) and alignment \(c\in[-1,1]\). The prescribed ICC threshold satisfies \(0<\tau<1\).
+
+\subsection{Frontier existence, uniqueness, and directional asymmetry}\label{frontier-existence-uniqueness-and-directional-asymmetry}
+
+The centered frontier is defined by the radial polynomial in Equation (3) of the Methods section. We establish a regime with a unique positive crossing that bounds the admissible ray and provides an unambiguous maximal admissible radius in each direction.
+
+Let \(\rho_0\) be the sample ICC calculated \emph{after} adding one observation at each current group mean, so \(r=0\) in the updated data. The zero-radius update increases the ICC whenever the current ICC \(\rho\) is at least zero and strictly less than one, and its value depends only on \(n\) and \(\rho\):
+
+\[
+\begin{gathered}
+\rho_0(n,\rho)
+=\frac{n^2\rho+n\rho-2\rho+2}
+         {n^2+n\rho-\rho+1},\\[3pt]
+\rho_0(n,\rho)-\rho
+=\frac{(1-\rho)[n\rho-\rho+2]}
+         {n^2+n\rho-\rho+1}.
+\end{gathered}
+\]
+
+The limit of the updated ICC along any centered ray as \(r\to\infty\) is likewise independent of alignment and of the current dataset:
+
+\[
+\rho_\infty(n,G)=\frac{1}{G+n(G-1)}.
+\]
+
+\begin{gltheorem}[unique anisotropic frontier]
+
+Suppose the current state satisfies \(A>0\), the updated ICC is well-defined, and
+
+\begin{equation*}
+\boxed{\rho_0(n,\rho)>\tau>\rho_\infty(n,G).}
+\tag{5}\label{eq:5}
+\end{equation*}
+
+Then, for every centered alignment \(c\in[-1,1]\), the equation \(\widehat{\mathrm{ICC}}_{n+1}(r,c)=\tau\) has exactly one positive radius \(r_\tau(c)\). The updated ICC is at least \(\tau\) from \(r=0\) up to that crossing, and below \(\tau\) for larger radii. Moreover,
+
+\[
+\boxed{\frac{d r_\tau(c)}{dc}>0\quad\text{for all }c\in[-1,1].}
+\]
+
+\end{gltheorem}
+
+Consequently, a reinforcing proposal (\(c>0\)) permits a larger maximal displacement and a larger increment in within-group sum of squares than an opposing proposal (\(c<0\)). The frontier is \textbf{directionally anisotropic}.
+
+For a state already on the threshold, \(\rho=\tau\), the zero-radius headroom formula gives \(\rho_0(n,\tau)>\tau\). The theorem's condition therefore reduces to
+
+\[
+\boxed{\tau>\frac{1}{G+n(G-1)}.}
+\]
+
+Because the right-hand side decreases with group size, this sufficient condition, once satisfied, remains satisfied at subsequent threshold-following updates. In particular, the threshold-following regime does not develop additional positive frontier crossings at later steps.
+
+\textbf{Illustration.} In the three-group example with initial observations \((1,2,3)\), \((4,5,6)\), and \((7,8,9)\), a target ICC of \(\tau=0.80\) yields a frontier radius of approximately \(3.026\) for \(c=-1\) and \(6.311\) for \(c=1\). Thus the reinforcing direction permits roughly twice the displacement of the opposing direction at the same updated sample ICC. Fig. 1 presents this ordering and representative proposal profiles.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.78\textheight,keepaspectratio]{Fig1.pdf}
+\caption{Fixed-ICC frontier geometry. (a) The admissible frontier radius rises from opposing to reinforcing alignment. (b) Representative maximal-displacement proposals at \(c=-1,0,+1\) for target ICC \(\tau=0.80\). Both panels use the canonical balanced three-group example}\label{fig:1}
+\end{figure}
+
+\subsection{Scale-free sequential frontier dynamics}\label{scale-free-sequential-frontier-dynamics}
+
+For Theorems 2--5 and Proposition 1, fix \(G\geq3\), \(0<\tau<1\), and a realized initial threshold state at group size \(n_0\geq2\), with \(A_{n_0}>0\), \(\widehat{\mathrm{ICC}}_{n_0}=\tau\), and \(\tau>1/[G+n_0(G-1)]\). This state is treated as fixed, including in the stochastic analyses. The unique-crossing condition persists as group size increases. At a subsequent threshold state of common group size \(n\), write \(A_n\) and \(W_n\) for its group-offset and within-group sums of squares. The fixed ICC constrains their ratio:
+
+\[
+\frac{W_n}{A_n}
+=\frac{nG(n-1)(1-\tau)}
+       {(G-1)[1+(n-1)\tau]}.
+\]
+
+Therefore, after normalizing the next frontier radius by \(\sqrt{A_n}\), the absolute structural scale disappears from the frontier equation.
+
+Define
+
+\[
+\begin{gathered}
+a_n
+=\frac{\tau[G+n(G-1)]-1}
+        {G(n+1)(1-\tau)},\\[3pt]
+\gamma_n
+=\frac{\tau(n-1)+2}{\tau(n-1)+1}.
+\end{gathered}
+\]
+
+In the regime of Theorem 1, \(a_n>0\).
+
+\begin{gltheorem}[scale-free recurrence and fixed-alignment regimes]
+
+At any state on the threshold satisfying the preceding assumptions, the unique positive normalized frontier radius \(z_n(c)=r_n/\sqrt{A_n}\) is
+
+\begin{equation*}
+\boxed{
+z_n(c)=\frac{c+\sqrt{c^2+a_n\gamma_n}}{a_n}
+}.
+\tag{6}\label{eq:6}
+\end{equation*}
+
+The group-offset geometry obeys the exact multiplicative update
+
+\begin{equation*}
+\boxed{
+A_{n+1}=A_n\,m_n(c),\quad
+m_n(c)=1+\frac{2c z_n(c)}{n+1}
+           +\frac{z_n(c)^2}{(n+1)^2}
+}.
+\tag{7}\label{eq:7}
+\end{equation*}
+
+The threshold identity \(W_k=\lambda_k A_k\), where \(\lambda_k>0\) is the displayed ratio at group size \(k\), and Equation (2a) imply \(m_n(c)=[\lambda_n+\frac{n}{n+1}z_n(c)^2]/\lambda_{n+1}>0\) (see Appendix B.5). Thus a positive initial scale remains positive at every finite update, and the log multipliers used below are well-defined.
+
+Hence the next normalized radius depends only on \(n\), \(G\), \(\tau\), and the \textbf{current} alignment \(c\). It does not depend on the absolute value of \(A_n\) or on which earlier sequence of on-frontier updates produced that state. The alignment remains defined relative to the \emph{current} group-offset vector, not a fixed spatial direction.
+
+For fixed alignment \(c\) repeated at every subsequent step, define
+
+\[
+\begin{gathered}
+a_\infty=\frac{\tau(G-1)}{G(1-\tau)},\\[3pt]
+z_\infty(c)=\frac{c+\sqrt{c^2+a_\infty}}{a_\infty},\\[3pt]
+h(c)=2c\,z_\infty(c).
+\end{gathered}
+\]
+
+Then \(z_n(c)\to z_\infty(c)>0\), and for a constant \(K_c\in(0,\infty)\) determined by the starting scale and sequence,
+
+\begin{equation*}
+\begin{gathered}
+\frac{A_n}{n^{h(c)}}\longrightarrow K_c,\\[3pt]
+\frac{r_n}{n^{h(c)/2}}\longrightarrow z_\infty(c)\sqrt{K_c}.
+\end{gathered}
+\tag{8}\label{eq:8}
+\end{equation*}
+
+These limits imply three distinct qualitative regimes:
+
+\[
+\begin{array}{lll}
+c<0: & A_n\to0,&r_n\to0,\\
+c=0: & A_n\to A_\infty\in(0,\infty),
+      &r_n\to r_\infty\in(0,\infty),\\
+c>0: & A_n\to\infty,&r_n\to\infty.
+\end{array}
+\]
+
+\end{gltheorem}
+
+The alignment determines whether the group-offset sum of squares contracts to zero, approaches a finite positive limit, or grows without bound under these fixed-alignment policies. Fig. 2 illustrates these regimes. The recurrence also provides the basis for the variable-alignment and stochastic results below.
+
+\begin{glremark}[exact finite-\(n\) structural neutrality]
+
+At each threshold state, there is a unique alignment \(c_n^\star\in(-1,0)\) with \(m_n(c_n^\star)=1\), given by
+
+\[
+\boxed{\displaystyle
+c_n^\star=-\frac12\sqrt{\frac{\gamma_n}{(n+1)[1+(n+1)a_n]}};\qquad
+z_n(c_n^\star)=-2(n+1)c_n^\star.
+}
+\]
+
+\end{glremark}
+
+The step-specific opposing correction holds \(A_{n+1}=A_n\) exactly. It differs from the fixed orthogonal alignment \(c=0\), which is not exactly neutral at finite \(n\). Appendix A.5 derives this formula and verifies that \(c_n^\star\) is an admissible alignment. The exact-neutral trajectory in Fig. 2 uses this rule.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth,height=0.62\textheight,keepaspectratio]{Fig2.pdf}
+\caption{Sequential frontier dynamics. Relative group-offset sum of squares over 50 updates under fixed opposing alignment, fixed orthogonality, exact finite-\(n\) structural neutrality, and fixed reinforcing alignment. The ordinate uses a logarithmic scale; all paths remain on the same sample-ICC frontier}\label{fig:2}
+\end{figure}
+
+\subsection{Directional balance and structural neutrality}\label{directional-balance-and-structural-neutrality}
+
+We now allow alignment to vary between updates. Each update continues to maintain the target ICC, while the group-offset sum of squares \(A_n\) evolves. Alignments remain relative to the \emph{current} group-offset vector.
+
+For any sequence of centered alignments \(c_n\in[-1,1]\), the exact multiplier in Equation (7) gives
+
+\[
+A_N=A_{n_0}\prod_{n=n_0}^{N-1}m_n(c_n).
+\]
+
+With \(h(c)=2c z_\infty(c)\) as defined in Theorem 2, the first-order behavior of the log multiplier is uniform over the alignment interval:
+
+\[
+\log m_n(c)=\frac{h(c)}{n}+\varepsilon_n(c),
+\qquad |\varepsilon_n(c)|\leq\frac{K}{n^2}\quad(c\in[-1,1])
+\]
+
+for a finite constant \(K\) depending on the fixed model parameters and starting index \(n_0\). Because the unique-crossing condition remains valid for every \(n\geq n_0\), finitely many initial terms can be absorbed into \(K\); the bound therefore holds for \textbf{all \(n\geq n_0\)}. This uniformity applies even when the chosen direction changes at every step.
+
+\begin{gltheorem}[cumulative nonlinear drift]
+
+Every threshold-following alignment sequence satisfies
+
+\begin{equation*}
+\boxed{\displaystyle
+\log\!\left(\frac{A_N}{A_{n_0}}\right)
+=\sum_{n=n_0}^{N-1}\frac{h(c_n)}{n}+R_N,
+\qquad R_N\longrightarrow R_\infty\in\mathbb R.
+}
+\tag{9}\label{eq:9}
+\end{equation*}
+
+\end{gltheorem}
+
+Thus contraction or expansion is governed by the \emph{harmonically weighted accumulation} of \(h(c_n)\), not by the unweighted average of the alignments. When the harmonic drift sum converges, \(A_N\) approaches a finite positive limit; if it diverges to \(+\infty\) or \(-\infty\), then \(A_N\) respectively diverges or contracts to zero. The remainder in Equation (9) always has a finite limit, but the drift sum itself need not converge for an arbitrary direction schedule. Appendix B.1 constructs a bounded, nonconvergent example by alternating blocks with opposing harmonic contributions. Thus no universal limiting scale is asserted for an arbitrary alignment schedule.
+
+For a symmetric pair of nonzero alignments \(-c\) and \(+c\), where \(c>0\), let
+
+\[
+a_\infty=\frac{\tau(G-1)}{G(1-\tau)}.
+\]
+
+The nonlinear asymmetry has the exact form
+
+\[
+h(c)+h(-c)=\frac{4c^2}{a_\infty}>0.
+\]
+
+Consequently, a periodic sequence alternating \(-c,+c\) has ordinary mean alignment zero but positive logarithmic growth exponent \(2c^2/a_\infty\). Ordinary directional balance is therefore not structural balance (Fig. 3).
+
+\begin{glcorollary}[asymptotically neutral two-direction mixture]
+
+If only directions \(c_1<0<c_2\) are available, the positive-direction share required to balance the limiting nonlinear drift is
+
+\begin{equation*}
+\boxed{\displaystyle
+p^{\star}=\frac{-h(c_1)}{h(c_2)-h(c_1)}.
+}
+\tag{10}\label{eq:10}
+\end{equation*}
+
+\end{glcorollary}
+
+This share is interpreted as a \emph{harmonic-time} share. Whenever the ordinary long-run frequency exists, its limit equals the limiting harmonic-time proportion (Appendix B.2). When the positive-direction harmonic-time proportion approaches \(p^{\star}\), the leading logarithmic growth exponent is zero. Neither ordinary nor harmonic-time limiting frequency balance alone implies convergence of \(A_N\) to a finite positive limit: that stronger conclusion requires convergence of the centered harmonic drift series in Equation (9). For the symmetric pair \(\{-c,+c\}\),
+
+\[
+p^{\star}=\frac12-\frac{c}{2\sqrt{c^2+a_\infty}}<\frac12.
+\]
+
+Hence a structurally neutral mixture requires more opposing than reinforcing moves. In the canonical example (\(G=3\), \(\tau=0.80\), \(c=0.5\)), the neutral positive-direction share is approximately \(0.3536\), not \(0.5\). This asymptotic mixed-policy notion differs from the step-specific exact neutrality condition \(A_{n+1}=A_n\) discussed after Theorem 2.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth,height=0.62\textheight,keepaspectratio]{Fig3.pdf}
+\caption{Nonlinear directional drift and structural neutrality. The curve is \(h(c)\). The chord joining \(c=-0.5\) and \(c=+0.5\) represents mixtures: its equal-frequency midpoint has positive drift, whereas its zero crossing requires a greater share of opposing moves}\label{fig:3}
+\end{figure}
+
+\subsection{IID alignment and the nonlinear stochastic growth exponent}\label{iid-alignment-and-the-nonlinear-stochastic-growth-exponent}
+
+Suppose the alignments \(C_n\) are independent and identically distributed on \([-1,1]\). With the fixed initial threshold state, each \(C_n\) is independent of the preceding scalar structural trajectory. Write
+
+\[
+\mu_h=E[h(C)],
+\]
+
+where the expectation is taken under the common alignment distribution. Although \(C_n\) changes the proposed data, the normalized recurrence depends on it only through \(m_n(C_n)\).
+
+\begin{gltheorem}[IID stochastic regimes]
+
+Under the preceding conditions there is a finite random variable \(L\) such that
+
+\begin{equation*}
+\boxed{\begin{gathered}
+\log A_N-\mu_h\log N\longrightarrow L
+\quad\text{almost surely},\\[4pt]
+\frac{A_N}{N^{\mu_h}}\longrightarrow e^L\in(0,\infty)
+\quad\text{almost surely}.
+\end{gathered}}
+\tag{11}\label{eq:11}
+\end{equation*}
+
+Accordingly, \(\mu_h<0\) implies \(A_N\to0\), \(\mu_h>0\) implies \(A_N\to\infty\), and \(\mu_h=0\) implies convergence to a finite positive random scale, all almost surely. Since \(z_n(C_n)\) is uniformly bounded above and below by positive constants for sufficiently large \(n\), the frontier radii also tend to zero when \(\mu_h<0\) and diverge when \(\mu_h>0\). At \(\mu_h=0\), they remain bounded above and away from zero almost surely. If the IID alignment law is \textbf{nondegenerate}, the radii do not converge almost surely: two separated alignment intervals of positive probability are visited infinitely often, and \(z_\infty(c)\) is strictly increasing. The alternative normalization \(\log(A_N/A_{n_0})-\mu_h\log(N/n_0)\) changes the limiting variable \(L\) only by a deterministic constant, and its associated finite-horizon exponent \(\log(A_N/A_{n_0})/\log(N/n_0)\) matches Fig. 4.
+
+\end{gltheorem}
+
+An especially useful implication is that \(\mu_h\) need not have the same sign as the ordinary mean alignment \(E[C]\). Indeed, \(h\) is strictly convex on \([-1,1]\). Its second derivative can be written as
+
+\begin{equation*}
+\boxed{\displaystyle
+h''(c)=\frac{2}{a_\infty}(1+t)^2(2-t)>0,
+\qquad t=\frac{c}{\sqrt{c^2+a_\infty}}.
+}
+\tag{12}\label{eq:12}
+\end{equation*}
+
+By strict Jensen inequality, a nondegenerate alignment distribution obeys
+
+\[
+E[h(C)]>h(E[C]).
+\]
+
+In particular, \textbf{any nondegenerate mean-zero IID alignment distribution is expansive} in this regime, because \(h(0)=0\). Conversely, an IID distribution with \(E[h(C)]=0\) and nonzero variance must have \(E[C]<0\). The illustrative distributions in Fig. 4 all have \(E[C]=-0.10\) but yield different signs and magnitudes of \(E[h(C)]\), including both contraction and expansion. Table 1 summarizes the numerical results.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth,height=0.62\textheight,keepaspectratio]{Fig4.pdf}
+\caption{Identical ordinary mean alignment, different structural regimes. Three IID distributions with \(E[C]=-0.10\) produce different \(E[h(C)]\) and different finite-horizon growth. Points compare the theoretical drift with mean simulated exponents; intervals show central 95\% simulation ranges}\label{fig:4}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Same-mean IID simulations. Results from 5,000 updates and 400 independent paths per distribution; the supports and probabilities are specified in Methods.}\label{tab:1}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Distribution & $E[C]$ & $E[h(C)]$ & \shortstack[r]{Emp.\\ exponent} & \shortstack[r]{Median\\ $A$ ratio} & Regime \\
+\midrule
+Narrow negative & -0.1000 & -0.1135 & -0.1022 & 0.4827 & Contraction \\
+Moderate mixed & -0.1000 & 0.0594 & 0.0647 & 1.5386 & Expansion \\
+Wide mixed & -0.1000 & 0.6064 & 0.5737 & 60.3400 & Expansion \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dependent alignment and variability at the neutral boundary}\label{dependent-alignment-and-variability-at-the-neutral-boundary}
+
+IID sampling is not necessary for a first-order growth exponent. Let \(\{C_n\}\) be a \textbf{stationary ergodic} sequence taking values in \([-1,1]\), and let \(\mu_h=E[h(C_n)]\) under its common marginal distribution.
+
+\begin{glproposition}[stationary-ergodic growth exponent]
+
+The normalized recurrence satisfies
+
+\begin{equation*}
+\boxed{\displaystyle
+\frac{\log A_N}{\log N}\ \longrightarrow\ \mu_h
+\quad\text{almost surely}.
+}
+\tag{13}\label{eq:13}
+\end{equation*}
+
+\end{glproposition}
+
+Thus the stationary marginal distribution determines the first-order power-law exponent. For \(\mu_h\neq0\), its sign still determines contraction or expansion. \textbf{At \(\mu_h=0\), however, stationarity and ergodicity alone do not establish a finite positive limiting scale}; they give only \(\log A_N=o(\log N)\) almost surely. Stronger dependence conditions are required for the neutral-boundary conclusion.
+
+To study such a case, restrict directions to \(c_1<0<c_2\) and define a stationary, irreducible, aperiodic two-state Markov process. Let \(I_n=1\) when \(C_n=c_2\), and write \(p=P(I_n=1)\). The transition probabilities are those specified in the Methods section. For \(0<p<1\), we use the convenient \textbf{strict-interior} range
+
+\[
+-\min\!\left\{\frac{p}{1-p},\frac{1-p}{p}\right\}<\rho<1,
+\]
+
+which makes every transition probability strictly between zero and one and ensures an irreducible, aperiodic chain. Select \(p=p^{\star}\) from Equation (10), making \(E[h(C_n)]=0\).
+
+For each group size, define the exact log multipliers and their difference as
+
+\[
+\ell_{n,1} =\log m_n(c_1),\qquad
+\ell_{n,2} =\log m_n(c_2),\qquad
+\delta_n=\ell_{n,2}-\ell_{n,1}.
+\]
+
+\begin{gltheorem}[Markov neutral-boundary limit and moments]
+
+For this stationary neutral two-state process,
+
+\begin{equation*}
+\boxed{\begin{gathered}
+\log\!\left(\frac{A_N}{A_{n_0}}\right)
+\longrightarrow L_\rho\in\mathbb R
+\quad\text{almost surely and in }L^2,\\[4pt]
+A_N\longrightarrow A_{n_0}e^{L_\rho}\in(0,\infty)
+\quad\text{almost surely}.
+\end{gathered}}
+\tag{14}\label{eq:14}
+\end{equation*}
+
+For every finite horizon, the expectation of the log structural ratio depends only on \(p\) and is independent of \(\rho\):
+
+\[
+E\!\left[\log\frac{A_N}{A_{n_0}}\right]
+=\sum_{n=n_0}^{N-1}\big[(1-p)\ell_{n,1}+p\ell_{n,2}\big].
+\]
+
+Its \textbf{exact finite-horizon variance} is
+
+\begin{equation*}
+\boxed{\displaystyle
+\operatorname{Var}\!\left(\log\frac{A_N}{A_{n_0}}\right)
+=p(1-p)\left[\sum_{n=n_0}^{N-1}\delta_n^2
++2\!\sum_{n_0\leq i<j<N}\delta_i\delta_j\rho^{\,j-i}\right].
+}
+\tag{15}\label{eq:15}
+\end{equation*}
+
+\end{gltheorem}
+
+The persistence-invariant mean and the variance in Equation (15) are both on the \textbf{log} scale; \(E[A_N]\) is not generally invariant to \(\rho\). Under the asymptotically neutral marginal, the remaining expected log increments are \(O(n^{-2})\) and sum to a finite, generally nonzero constant; neutral long-run exponent does not mean exact finite-step log neutrality. For the present two-direction frontier, \(\delta_n>0\) because the exact frontier multiplier \(m_n(c)\) is strictly increasing in \(c\) (Appendix B.5). Hence at a fixed stationary marginal the finite-horizon variance is nondecreasing in nonnegative persistence, and strictly increasing for horizons containing at least two updates. Since \(\delta_n=O(n^{-1})\) and \(|\rho|<1\), the variance has a finite limit as the horizon grows.
+
+Fig. 5 illustrates this distinction at the neutral stationary marginal. With alignments \(\{-0.5,+0.5\}\), \(G=3\), and \(\tau=0.80\), the theoretical standard deviations of the final log structural ratio after 5,000 updates are approximately \(0.196\), \(0.315\), \(0.511\), and \(0.804\) at persistence values \(-0.5\), \(0\), \(0.5\), and \(0.8\), respectively. They agree closely with the simulation-based standard deviations reported in Table 2. For this example, the common theoretical expected log ratio after 5,000 updates is approximately \(0.0229\), independent of persistence. This does \textbf{not} determine the median on the original \(A\)-ratio scale: the simulated medians vary around 1 (approximately \(0.97\)--\(1.03\)). For \(p^{\star}\approx0.3536\), the strict-interior persistence lower bound is approximately \(-0.5471\), which explains the smallest simulated value \(\rho=-0.5\).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth,height=0.62\textheight,keepaspectratio]{Fig5.pdf}
+\caption{Persistence-dependent variability at stochastic neutrality. The neutral stationary marginal and target ICC are fixed while Markov persistence changes. Points are simulated median final \(A\) ratios; vertical bars show central 95\% simulation ranges on a logarithmic ordinate}\label{fig:5}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Neutral Markov simulation and exact log-scale variance comparison. Each setting uses 5,000 updates and 800 paths; the standard deviations concern the \emph{log} structural ratio.}\label{tab:2}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\rho$ & \shortstack[r]{Theoretical\\ SD(log)} & \shortstack[r]{Empirical\\ SD(log)} & \shortstack[r]{Median\\ $A$ ratio} & \shortstack[r]{Central 95\%\\ $A$ range} \\
+\midrule
+-0.5 & 0.1959 & 0.1882 & 1.0297 & 0.7192--1.4335 \\
+0.0 & 0.3149 & 0.3216 & 0.9994 & 0.5675--1.9176 \\
+0.5 & 0.5114 & 0.5159 & 1.0207 & 0.4288--3.0606 \\
+0.8 & 0.8042 & 0.8409 & 0.9698 & 0.2756--5.5691 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}\label{discussion}
+
+The fixed-ICC frontier characterizes the maximum admissible increment in within-group sum of squares along each centered proposal direction in the unique-crossing regime. Its anisotropy follows from the interaction between the proposal magnitude and alignment with the current group offsets. Repeated maximal updates induce a scale-free recurrence in which the alignment policy controls the evolution of the group-offset sum of squares.
+
+The nonlinear drift function identifies zero growth exponents through limiting harmonic-time balance for deterministic schedules and expected drift for IID or stationary ergodic alignments; convergence at neutrality requires control of the centered harmonic series. In particular, the expansion induced by nondegenerate mean-zero IID alignments follows from strict convexity, rather than from a positive mean alignment. The stationary-ergodic exponent depends on the marginal alignment law, but a zero exponent alone does not establish convergence. For the neutral two-state Markov policy, the finite positive limiting scale and exact log-scale variance formula distinguish the roles of marginal drift and temporal dependence.
+
+The analysis concerns the balanced one-way ANOVA sample ICC, centered proposals, and the unique-crossing threshold-following regime. It does not evaluate downstream inferential performance or generalize to unbalanced groups and other structural measures. Within this scope, the directional frontier and its recurrence provide an exact characterization of how a prescribed statistical constraint governs admissible increments in dispersion and their sequential evolution.
+
+\section*{Statements and Declarations}
+
+\textbf{Funding:} No external funding was received for this research.
+
+\textbf{Competing interests:} The author declares no competing interests.
+
+\textbf{Data availability:} The numerical illustrations use constructed datasets and simulated alignment sequences. No gameplay or other participant data are analyzed in this study. The scripts and materials for reproducing the results are described below.
+
+\textbf{Code availability}
+
+The supporting R package is \textbf{\texttt{gothamloops.stats}} (\url{https://github.com/mightymetrika/gothamloops.stats}). Reproducibility scripts for the figures and stochastic experiments are maintained in the project under \path{data-raw/manuscript_1_figures.R}, \path{data-raw/stochastic_alignment_exploration.R}, and \path{data-raw/manuscript_1_publication_figures.R}; the integrated manuscript source is \path{report/manuscript_1_full.Rmd}. {[}Insert the version-specific archival DOI and release identifier before submission.{]}
+
+\begin{thebibliography}{8}
+
+\bibitem[Chatterjee and Firat(2007)]{ChatterjeeFirat2007}
+Chatterjee S, Firat A (2007) Generating data with identical statistics but dissimilar graphics: a follow up to the Anscombe dataset. The American Statistician 61:248--254. \url{https://doi.org/10.1198/000313007X220057}
+
+\bibitem[Eldridge et~al.(2009)Eldridge, Ukoumunne, and Carlin]{Eldridge2009}
+Eldridge SM, Ukoumunne OC, Carlin JB (2009) The intra-cluster correlation coefficient in cluster randomized trials: a review of definitions. International Statistical Review 77:378--394. \url{https://doi.org/10.1111/j.1751-5823.2009.00092.x}
+
+\bibitem[Haslett and Govindaraju(2009)]{HaslettGovindaraju2009}
+Haslett SJ, Govindaraju K (2009) Cloning data: generating datasets with exactly the same multiple linear regression fit. Australian \& New Zealand Journal of Statistics 51:499--503. \url{https://doi.org/10.1111/j.1467-842X.2009.00560.x}
+
+\bibitem[Koo and Li(2016)]{KooLi2016}
+Koo TK, Li MY (2016) A guideline of selecting and reporting intraclass correlation coefficients for reliability research. Journal of Chiropractic Medicine 15:155--163. \url{https://doi.org/10.1016/j.jcm.2016.02.012}
+
+\bibitem[Matejka and Fitzmaurice(2017)]{MatejkaFitzmaurice2017}
+Matejka J, Fitzmaurice G (2017) Same stats, different graphs: generating datasets with varied appearance and identical statistics through simulated annealing. In: Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems. ACM, pp 1290--1294. \url{https://doi.org/10.1145/3025453.3025912}
+
+\bibitem[McGraw and Wong(1996)]{McGrawWong1996}
+McGraw KO, Wong SP (1996) Forming inferences about some intraclass correlation coefficients. Psychological Methods 1:30--46. \url{https://doi.org/10.1037/1082-989X.1.1.30}
+
+\bibitem[Shrout and Fleiss(1979)]{ShroutFleiss1979}
+Shrout PE, Fleiss JL (1979) Intraclass correlations: uses in assessing rater reliability. Psychological Bulletin 86:420--428. \url{https://doi.org/10.1037/0033-2909.86.2.420}
+
+\bibitem[Williams(1991)]{Williams1991}
+Williams D (1991) Probability with martingales. Cambridge University Press. \url{https://doi.org/10.1017/CBO9780511813658}
+
+\end{thebibliography}
+
+\appendix
+\section{Derivations for Theorems 1 and 2}
+
+\subsection{Zero-radius headroom and the large-radius limit}\label{a.1.-zero-radius-headroom-and-the-large-radius-limit}
+
+Let \(q=MS_B/MS_W\) for the current balanced state and write its ICC as \(\rho=(q-1)/(q+n-1)\). Rearranging gives \(q=[1+\rho(n-1)]/(1-\rho)\). A proposal with \(r=0\) adds one observation at each current group mean, keeping \(W\) unchanged and multiplying \(B\) by \((n+1)/n\). The within-group degrees of freedom increase from \(G(n-1)\) to \(Gn\). Hence
+
+\[
+\begin{gathered}
+MS_{B,\mathrm{new}}=\frac{n+1}{n}MS_B,\\[3pt]
+MS_{W,\mathrm{new}}=\frac{n-1}{n}MS_W.
+\end{gathered}
+\]
+
+Inserting these into the ICC with updated common size \(n+1\) gives \(\rho_0=[(n+1)q-(n-1)]/[(n+1)q+n(n-1)]\). Substitution for \(q\) yields the headroom formulas stated above. The headroom difference is strictly positive when \(0\leq\rho<1\).
+
+The ratio \(q=MS_B/MS_W\) is not defined when \(W=0\). In that boundary case, with \(A>0\), the current and zero-radius updated between-group mean squares are positive and both within-group mean squares equal zero. Therefore \(\rho=\rho_0=1\) directly. The displayed headroom formula also yields zero at \(\rho=1\) by substitution. This boundary case does not require forming the ratio \(q\).
+
+As \(r\to\infty\), the centered update equations give \(B'\sim r^2/(n+1)\) and \(W'\sim nr^2/(n+1)\), so \(MS_B'/MS_W'\to G/(G-1)\). Substitution into the updated ICC expression yields \(\rho_\infty=1/[G+n(G-1)]\).
+
+\subsection{Unique positive root and monotonicity}\label{a.2.-unique-positive-root-and-monotonicity}
+
+From the Methods radial equation, write
+
+\[
+\begin{gathered}
+f_c(r)=\alpha r^2+\beta r+\gamma,\\[3pt]
+\alpha=\frac{1-nC_{n,\tau}}{n+1},\\[3pt]
+\beta=2\sqrt A\,c,\\[3pt]
+\gamma=(n+1)A-C_{n,\tau}W,
+\end{gathered}
+\]
+
+where \(C_{n,\tau}=(G-1)(1+n\tau)/[Gn(1-\tau)]\). The inequalities \(\rho_0>\tau\) and \(\rho_\infty<\tau\) are equivalent to \(\gamma>0\) and \(\alpha<0\), respectively. Consequently the discriminant \(D=\beta^2-4\alpha\gamma\) is positive and the product of the roots \(\gamma/\alpha\) is negative. There is exactly one positive and one negative real root. Since \(f_c(0)>0\) and the quadratic opens downward, the unique positive root bounds the connected admissible ray containing \(r=0\).
+
+The positive root is \(r_\tau(c)=[-\beta-\sqrt D]/(2\alpha)\). At this root, \(\partial f_c/\partial r=-\sqrt D<0\), whereas \(\partial f_c/\partial c=2\sqrt A\,r_\tau\). Implicit differentiation gives
+
+\[
+\frac{dr_\tau}{dc}
+=\frac{2\sqrt A\,r_\tau}{\sqrt D}>0.
+\]
+
+When \(\rho=\tau\), the headroom formula ensures \(\rho_0>\tau\). The remaining inequality is then precisely \(\tau>1/[G+n(G-1)]\), and it persists as \(n\) grows.
+
+\subsection{Normalization and multiplicative recurrence}\label{a.3.-normalization-and-multiplicative-recurrence}
+
+At a threshold state \(\widehat{\mathrm{ICC}}_n=\tau\), the mean-square ratio is \(q_n=[1+(n-1)\tau]/(1-\tau)\). Since \(MS_B=nA_n/(G-1)\) and \(MS_W=W_n/[G(n-1)]\), it follows that
+
+\[
+\frac{W_n}{A_n}
+=\frac{nG(n-1)(1-\tau)}
+       {(G-1)[1+(n-1)\tau]}.
+\]
+
+Use \(r_n=z_n\sqrt{A_n}\) in the centered frontier identity \(B'=C_{n,\tau}W'\), divide by \(A_n\), and substitute the displayed \(W_n/A_n\) identity. After collecting terms, the equation is \(-a_n z_n^2+2cz_n+\gamma_n=0\) with the coefficients given in Theorem 2. For \(a_n>0\) and \(\gamma_n>0\), the unique positive solution is \(z_n(c)=[c+\sqrt{c^2+a_n\gamma_n}]/a_n\). Substituting \(r_n=z_n\sqrt{A_n}\) into the exact centered update for \(A_{n+1}\) gives Equation (7).
+
+\subsection{Fixed-alignment asymptotic regimes}\label{a.4.-fixed-alignment-asymptotic-regimes}
+
+With \(G\) and \(\tau\) fixed, \(a_n=a_\infty+O(n^{-1})\) and \(\gamma_n=1+O(n^{-1})\), so for each fixed \(c\in[-1,1]\),
+
+\[
+z_n(c)=z_\infty(c)+O(n^{-1}).
+\]
+
+Substitution into Equation (7) gives
+
+\[
+\begin{gathered}
+m_n(c)=1+\frac{h(c)}{n}+O(n^{-2}),\\[3pt]
+\log m_n(c)=\frac{h(c)}{n}+O(n^{-2}),
+\end{gathered}
+\]
+
+where \(h(c)=2c z_\infty(c)\). Since \(\sum_{n\ge n_0}n^{-2}<\infty\) and the difference between \(\sum_{k=n_0}^{n-1}k^{-1}\) and \(\log n\) converges, the series \(\log A_n-h(c)\log n\) converges to a finite real constant. Exponentiating proves \(A_n/n^{h(c)}\to K_c\in(0,\infty)\); multiplying by \(z_n(c)\) proves the corresponding radius result. Finally, \(z_\infty(c)>0\) for all \(c\), so the sign of \(h(c)\) equals the sign of \(c\). This establishes the three regimes of Theorem 2.
+
+\subsection{\texorpdfstring{Exact finite-\(n\) structurally neutral direction}{Exact finite-n structurally neutral direction}}\label{a.5.-exact-finite-n-structurally-neutral-direction}
+
+Set \(m_n(c)=1\) in Equation (7). Since \(z_n(c)>0\), this gives \(c=-z_n/[2(n+1)]<0\). Substituting into \(-a_n z_n^2+2cz_n+\gamma_n=0\) gives
+
+\[
+\left(a_n+\frac{1}{n+1}\right)z_n^2=\gamma_n,
+\qquad
+c_n^\star=-\frac12\sqrt{\frac{\gamma_n}{(n+1)[1+(n+1)a_n]}}.
+\]
+
+Under the unique-crossing condition \(a_n>0\), the solution is unique and negative. Moreover, \(0<\gamma_n<2\) and \(n\geq2\), so
+
+\[
+0<(c_n^\star)^2=\frac{\gamma_n}{4(n+1)[1+(n+1)a_n]}<\frac{1}{2(n+1)}<1.
+\]
+
+Hence \(c_n^\star\in(-1,0)\) and is attainable in the centered proposal space for \(G\geq3\). It is the unique alignment making \(A_{n+1}=A_n\) at this group size.
+
+\section{Proofs for Theorems 3--5}
+
+\subsection{Uniform expansion and arbitrary deterministic alignment schedules}\label{b.1.-uniform-expansion-and-arbitrary-deterministic-alignment-schedules}
+
+Theorem 2 gives the exact finite-\(n\) identities
+
+\[
+a_n=a_\infty-\frac{1}{G(n+1)},\qquad
+\gamma_n=1+\frac{1}{\tau(n-1)+1}.
+\]
+
+Consequently, \(a_n\) increases to \(a_\infty\) and satisfies \(a_n\geq a_{n_0}>0\) for all \(n\geq n_0\); also \(\gamma_n=1+O(n^{-1})\). The expression
+
+\[
+z_n(c)=\frac{c+\sqrt{c^2+a_n\gamma_n}}{a_n}
+\]
+
+is continuously differentiable in \((a_n,\gamma_n,c)\) on the compact parameter range with \(a_n\in[a_{n_0},a_\infty]\), \(\gamma_n\in[1,\gamma_{n_0}]\), and \(c\in[-1,1]\). The mean-value theorem therefore yields the \textbf{uniform} estimate
+
+\[
+|z_n(c)-z_\infty(c)|\leq\frac{K}{n},\qquad c\in[-1,1].
+\]
+
+Substituting into Equation (7) and using \(1/(n+1)=1/n+O(n^{-2})\) yields, uniformly in \(c\),
+
+\[
+m_n(c)=1+\frac{h(c)}n+O(n^{-2}).
+\]
+
+Since the right-hand side is \(1+O(n^{-1})\) uniformly, the logarithm expansion \(\log(1+x)=x+O(x^2)\) gives
+
+\[
+\log m_n(c)=\frac{h(c)}n+\varepsilon_n(c),
+\qquad |\varepsilon_n(c)|\leq Kn^{-2}\quad(c\in[-1,1]).
+\]
+
+For any sequence \(c_n\in[-1,1]\), \(\sum_{n=n_0}^\infty|\varepsilon_n(c_n)|<\infty\). Summing the exact log recurrence proves Equation (9), including convergence of the remainder. The contraction, expansion, and finite-limit statements follow by exponentiating the corresponding limits of the harmonic drift sum.
+
+\textbf{Explicit nonconvergent schedule.} Choose \(c_-<0<c_+\), so \(h(c_-)<0<h(c_+)\). Starting from a sufficiently large group size, repeatedly select \(c_+\) until the partial harmonic drift \(H_N=\sum_{n=n_0}^{N-1}h(c_n)/n\) first reaches or exceeds \(1\); then select \(c_-\) until \(H_N\) first reaches or falls below \(0\), and repeat. Every block terminates because \(\sum 1/n\) diverges. Each endpoint overshoots its target by at most \(\max\{|h(c_-)|,|h(c_+)|\}/n\), which tends to zero. Hence the partial sums remain bounded but have subsequences tending to \(1\) and \(0\). Their limit does not exist, and Equation (9) transfers this nonconvergence to \(A_N\).
+
+\subsection{Symmetric directional asymmetry and neutral weights}\label{b.2.-symmetric-directional-asymmetry-and-neutral-weights}
+
+Writing \(s=\sqrt{c^2+a_\infty}\) and using the expression for \(z_\infty\),
+
+\[
+\begin{gathered}
+h(c)=\frac{2c(c+s)}{a_\infty},\\[3pt]
+h(-c)=\frac{-2c(-c+s)}{a_\infty}.
+\end{gathered}
+\]
+
+Adding gives \(h(c)+h(-c)=4c^2/a_\infty\). For a periodic \(+c,-c\) schedule, the centered periodic component of \(h(c_n)\) has bounded partial sums, so its harmonic-weighted series converges by summation by parts. The mean component equals \((2c^2/a_\infty)\sum 1/n\). Combined with Equation (9), this gives the stated positive exponent.
+
+A schedule with positive-direction harmonic-time proportion converging to \(p\) has leading logarithmic growth exponent \((1-p)h(c_1)+p h(c_2)\). Setting this exponent equal to zero gives Equation (10). In general this establishes \(\log A_N=o(\log N)\), \textbf{not} convergence of \(A_N\); the latter requires convergence of the centered harmonic drift series. Periodic schedules have the needed convergence of the centered component because its partial sums are bounded. Because \(h(c_1)<0<h(c_2)\), the solution lies strictly between zero and one. For \(c_1=-c\) and \(c_2=c\), substitution of the preceding expressions reduces the result to \(p^{\star}=(s-c)/(2s)=1/2-c/(2s)\). If the ordinary limiting positive-direction frequency is \(p\), the centered indicator partial sums satisfy \(\sum_{n=n_0}^{k}(I_n-p)=o(k)\), where \(I_n\) indicates selection of \(c_2\). The Abel summation argument of Appendix B.4 then gives \(\sum_{n=n_0}^{N-1}(I_n-p)/n=o(\log N)\), so the limiting harmonic-time proportion is also \(p\). This does not imply convergence of the centered harmonic series.
+
+\subsection{IID almost-sure convergence and strict convexity}\label{b.3.-iid-almost-sure-convergence-and-strict-convexity}
+
+Let \(H_n=h(C_n)\), \(\mu_h=E[H_n]\), and \(X_n=H_n-\mu_h\). Boundedness of \(h\) on \([-1,1]\) implies \(E[X_n]=0\) and \(\operatorname{Var}(X_n)\leq M<\infty\). By IID sampling, the random terms \(X_n/n\) are independent and centered, and
+
+\[
+\sum_{n=n_0}^\infty\operatorname{Var}(X_n/n)
+\leq M\sum_{n=n_0}^\infty n^{-2}<\infty.
+\]
+
+Kolmogorov's convergence criterion for independent centered square-integrable series (see \citealp{Williams1991}) gives almost-sure and \(L^2\) convergence of \(\sum X_n/n\). Meanwhile, \(\sum_{n=n_0}^{N-1}n^{-1}-\log N\) approaches a finite constant, and the remainder from Appendix B.1 converges absolutely. Substituting these three convergent components into Equation (9) proves convergence of \(\log A_N-\mu_h\log N\) almost surely and exponentiation proves Equation (11). Because \(e^L\) is finite and strictly positive, the three regimes follow from the sign of \(\mu_h\). At \(\mu_h=0\), a nondegenerate IID alignment law assigns positive probability to two separated alignment intervals. Independence ensures that each interval is visited infinitely often almost surely. Because \(z_n(c)\to z_\infty(c)\) uniformly, \(z_\infty\) is strictly increasing, and \(A_N\to e^L>0\), the corresponding radius subsequences remain separated; hence \(r_n\) cannot converge almost surely. This conclusion need not hold for a degenerate alignment distribution.
+
+For strict convexity, let \(a=a_\infty>0\), \(s=\sqrt{c^2+a}\), and \(t=c/s\). Direct differentiation of \(h(c)=2c(c+s)/a\) gives
+
+\[
+h''(c)=\frac2a(1+t)^2(2-t).
+\]
+
+Since \(|t|<1\), every factor on the right is strictly positive, establishing Equation (12). Strict Jensen inequality gives \(E[h(C)]>h(E[C])\) whenever the distribution of \(C\) is not concentrated at one point. If \(E[C]=0\), then \(h(E[C])=h(0)=0\). If instead \(E[h(C)]=0\) with nonzero variance, strict Jensen implies \(h(E[C])<0\). Since \(h(c)=2c z_\infty(c)\) and \(z_\infty(c)>0\), the sign of \(h(c)\) equals the sign of \(c\); hence \(E[C]<0\).
+
+\subsection{Stationary-ergodic first-order exponent}\label{b.4.-stationary-ergodic-first-order-exponent}
+
+Let \(X_n=h(C_n)-\mu_h\). Define \(S_k=\sum_{n=n_0}^{k}X_n\). Birkhoff's ergodic theorem gives \(S_k=o(k)\) almost surely. Abel summation yields
+
+\[
+\sum_{n=n_0}^{N-1}\frac{X_n}{n}
+=\frac{S_{N-1}}{N-1}
++\sum_{n=n_0}^{N-2}\frac{S_n}{n(n+1)}.
+\]
+
+Fix any \(\epsilon>0\). Almost surely, for all sufficiently large \(n\), \(|S_n|\leq\epsilon n\). The tail of the last sum is therefore bounded by \(\epsilon\sum_{n=n_0}^{N-2}1/(n+1)=O(\epsilon\log N)\); the finite initial segment and the boundary term \(S_{N-1}/(N-1)=o(1)\) divided by \(\log N\) vanish. Letting \(\epsilon\downarrow0\) gives \(\sum_{n=n_0}^{N-1}X_n/n=o(\log N)\) almost surely. Combining this with Equation (9) and the harmonic-series asymptotic proves Equation (13). When \(\mu_h=0\), this argument alone gives no convergence of the centered harmonic sum.
+
+\subsection{Markov neutral convergence and variance}\label{b.5.-markov-neutral-convergence-and-variance}
+
+With \(I_n\in\{0,1\}\) stationary, write \(X_n=I_n-p\) and use the natural filtration \(\mathcal F_n=\sigma(I_{n_0},\ldots,I_n)\). The transition parameterization implies
+
+\[
+E[X_{n+1}\mid\mathcal F_n]=\rho X_n,
+\qquad E[X_n]=0,
+\qquad E[X_n^2]=p(1-p),
+\]
+
+and iterating conditional expectations gives
+
+\[
+\operatorname{Cov}(X_i,X_j)=p(1-p)\rho^{\,j-i},\qquad j\geq i.
+\]
+
+By the exact decomposition \(\ell_{n,1}+\delta_n I_n=(1-p)\ell_{n,1}+p\ell_{n,2}+\delta_nX_n\),
+
+\[
+\log\frac{A_N}{A_{n_0}}
+=\sum_{n=n_0}^{N-1}[(1-p)\ell_{n,1}+p\ell_{n,2}]
++\sum_{n=n_0}^{N-1}\delta_n X_n.
+\]
+
+At the neutral stationary marginal, \((1-p)h(c_1)+p h(c_2)=0\). Appendix B.1 therefore implies the expected increment is \(O(n^{-2})\), so the first sum converges absolutely. Moreover,
+
+\[
+\delta_n=\frac{h(c_2)-h(c_1)}{n}+O(n^{-2}),
+\qquad\sum_n\delta_n^2<\infty,
+\qquad\sum_n|\delta_n-\delta_{n-1}|<\infty.
+\]
+
+For the last assertion, write \(\delta_n=b/n+e_n\) with \(b=h(c_2)-h(c_1)\) and \(|e_n|\leq K/n^2\). The differences of \(b/n\) are absolutely summable, and \(\sum_n|e_n-e_{n-1}|\leq\sum_n(|e_n|+|e_{n-1}|)<\infty\). Thus the successive differences of \(\delta_n\) are absolutely summable, as required below.
+
+For completeness, we justify convergence of the \emph{dependent} centered sum rather than appealing only to square-summability. Define the innovation \(\eta_{n+1}=X_{n+1}-\rho X_n\). Then \(E[\eta_{n+1}\mid\mathcal F_n]=0\), and the innovations are bounded martingale differences. Because the increments are bounded martingale differences and \(\sum_n\delta_n^2<\infty\), the corresponding partial sums form an \(L^2\)-bounded martingale. The \(L^2\) martingale convergence theorem (see \citealp{Williams1991}) therefore gives almost-sure and \(L^2\) convergence of \(\sum_n\delta_n\eta_{n+1}\).
+
+Let \(T_N=\sum_{n=n_0}^{N-1}\delta_n\eta_{n+1}\) and \(S_N=\sum_{n=n_0}^{N-1}\delta_nX_n\). Direct rearrangement gives
+
+\[
+\begin{gathered}
+(1-\rho)S_N=T_N+\delta_{n_0}X_{n_0}-\delta_{N-1}X_N\\
+-\sum_{n=n_0+1}^{N-1}(\delta_{n-1}-\delta_n)X_n.
+\end{gathered}
+\]
+
+The boundary term tends to zero because \(|X_N|\leq1\) and \(\delta_n\to0\). The final series converges absolutely because the \(X_n\) are bounded and the differences of \(\delta_n\) are summable. The deterministic bounds \(|\delta_{N-1}|\) for the boundary term and the corresponding summable coefficient-difference tail for the series also give convergence in \(L^2\). Since \(1-\rho>0\), \(S_N\) converges almost surely and in \(L^2\). The exact log ratio consequently converges to finite \(L_\rho\) in both senses, and exponentiation establishes Equation (14).
+
+The sign \(\delta_n>0\) follows without assuming that every opposing move contracts \(A_n\). On the threshold, let \(\lambda_k=W_k/A_k>0\) denote the group-size-specific within/group-offset ratio determined by \(G,\tau,k\). The identity \(W_{n+1}=W_n+\frac{n}{n+1}r_n^2\) and the threshold relationship at \(n+1\) yield
+
+\[
+m_n(c)=\frac{\lambda_n+\frac{n}{n+1}z_n(c)^2}{\lambda_{n+1}}.
+\]
+
+Theorem 1 shows that \(z_n(c)>0\) is strictly increasing in \(c\). Thus \(m_n(c)\) is strictly increasing, so \(\delta_n=\log m_n(c_2)-\log m_n(c_1)>0\). A negative alignment alone does \textbf{not} imply \(m_n(c_1)<1\) at every finite \(n\).
+
+Finally, take expectations of the decomposition to obtain the persistence-invariant mean. Expanding the variance of the centered weighted sum and applying the displayed covariance formula yields Equation (15). The bound \(|\rho|<1\) and \(\delta_n=O(n^{-1})\) ensure that the double covariance sum converges absolutely: indeed, putting \(v=|\rho|\),
+
+\[
+\begin{gathered}
+\sum_{i<j}|\delta_i\delta_j\rho^{j-i}|
+\leq\frac12\sum_{i<j}v^{j-i}(\delta_i^2+\delta_j^2)\\
+\leq\frac{v}{1-v}\sum_n\delta_n^2<\infty,
+\quad v=|\rho|.
+\end{gathered}
+\]
+
+By the \(L^2\) convergence in Equation (14), the limiting variance equals \(\operatorname{Var}(L_\rho)\). This completes the neutral-boundary convergence and finite-horizon variance proof.
+
+\end{document}

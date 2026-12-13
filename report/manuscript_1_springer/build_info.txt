@@ -1,0 +1,5 @@
+﻿Springer template source: https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/18782940/data/v12
+Template ZIP SHA256: 812E76DCAA9C28DC1BFF1FB6065D51729B67D4EA140552A05088317414A3ECAE
+R Markdown SHA256: A56E7B2C2622D638FA0D82046FEA4206A9357AF7E4A8602F65AFB37861DA43F2
+Final compile overfull boxes: 0
+Reference and DOI placeholder remains pending until archival release.
