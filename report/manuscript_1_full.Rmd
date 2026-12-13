@@ -97,7 +97,7 @@ C_{n,\tau} = \frac{(G - 1)(1 + n\tau)}{Gn(1 - \tau)} \\
 Q_{n,\tau}(r,c) = \frac{1 - nC_{n,\tau}}{n + 1}\, r^{2} + 2\sqrt{A}\, c\, r + \left[ (n + 1)A - C_{n,\tau}W \right] = 0\quad\quad(3)
 \end{matrix}$$
 
-This equation is quadratic in $r$. A direction can have zero, one, or two nonnegative crossings because the updated ICC need not be monotone along a proposal ray. When the zero-radius proposal has updated ICC at least $\tau$, we choose the **first nonnegative boundary crossing reachable from** $r = 0$ **within that connected admissible region**. The results give a sufficient condition for a unique positive crossing in the threshold-following regime. It is then the largest admissible radius *along that direction*, not a global maximum over directions.
+The radial polynomial has degree at most two. Unless it vanishes identically, a direction can have zero, one, or two nonnegative equality points; in the identically zero case, every radius satisfies the equality. The maximal-radius construction below is restricted to the strict unique-crossing regime, in which the zero-radius proposal has updated ICC strictly above $\tau$ and a unique positive crossing bounds the admissible ray. That crossing gives the largest admissible radius *along that direction*, not a global maximum over directions.
 
 The directional construction is meaningful because, for $G \geq 3$ and $A > 0$, the centered deviation space can realize every cosine alignment in $[ - 1,1]$. Orientation within the centered subspace determines a representative profile without changing the updated sums of squares.
 
@@ -110,7 +110,7 @@ n_{t + 1} = n_{t} + 1 \\
 {\widehat{ICC}}_{n_{t + 1}}\left( s_{t + 1} \right) = \tau
 \end{matrix}$$
 
-The initial observed dataset need not itself lie on the target frontier; when a feasible first crossing exists, the first update places the process on $\tau$. Each later proposal is measured relative to the **current** group-offset direction rather than a permanently fixed direction in the original observation coordinates.
+The initial observed dataset need not itself lie on the target frontier; when the strict unique-crossing conditions hold, the first update places the process on $\tau$. Each later proposal is measured relative to the **current** group-offset direction rather than a permanently fixed direction in the original observation coordinates.
 
 To examine whether the process depends on absolute structural scale or only on its changing composition, we use the normalized frontier radius
 
@@ -131,7 +131,7 @@ P\left( I_{t + 1} = 1 \mid I_{t} = 1 \right) = p + \rho(1 - p) \\
 P\left( I_{t + 1} = 1 \mid I_{t} = 0 \right) = p(1 - \rho)
 \end{matrix}$$
 
-We initialize the process in stationarity and use $\rho$ values giving irreducible, aperiodic chains. This parameterization holds $p$ fixed while changing temporal dependence; in particular, $Corr\left( I_{t},I_{t + k} \right) = \rho^{k}$. The special neutral-boundary examples choose $p$ to satisfy $E\left[ h(C) \right] = 0$. That condition concerns **asymptotic drift neutrality** and does not require the expected structural change at every finite step to vanish. Here $\rho$ describes Markov persistence, whereas $\tau$ denotes the target ICC.
+We initialize the process in stationarity and use $\rho$ values giving irreducible, aperiodic chains. This parameterization holds $p$ fixed while changing temporal dependence; in particular, $Corr\left( I_{t},I_{t + k} \right) = \rho^{k}$. The special neutral-boundary examples choose $p$ to satisfy $E\left[ h(C) \right] = 0$. That condition concerns **asymptotic drift neutrality** and does not require the expected structural change at every finite step to vanish. Here $\rho$ describes Markov persistence (distinct from its local use for the current sample ICC in Theorem 1 and Appendix A.1); $\tau$ denotes the target ICC throughout.
 
 ## Computational illustrations and numerical checks
 
@@ -147,7 +147,7 @@ The first two results characterize the observation-space frontier of the balance
 
 ## Frontier existence, uniqueness, and directional asymmetry
 
-The centered frontier is defined by the radial quadratic in Equation (3) of the Methods section. Whether it has a single boundary crossing matters: only then does the frontier provide an unambiguous maximal admissible radius in each direction.
+The centered frontier is defined by the radial polynomial in Equation (3) of the Methods section. We establish a regime with a unique positive crossing that bounds the admissible ray and provides an unambiguous maximal admissible radius in each direction.
 
 Let $\rho_0$ be the sample ICC calculated *after* adding one observation at each current group mean, so $r=0$ in the updated data. The zero-radius update increases the ICC whenever the current ICC $\rho$ is at least zero and strictly less than one, and its value depends only on $n$ and $\rho$:
 
@@ -202,7 +202,7 @@ Because the right-hand side decreases with group size, this sufficient condition
 
 ## Scale-free sequential frontier dynamics
 
-Now suppose the current state is **on** the target ICC frontier, with common group size $n$ and group-offset sum of squares $A_n>0$. Write $W_n$ for its within-group sum of squares. The fixed ICC constrains their ratio:
+For Theorems 2--5 and Proposition 1, fix $G\geq3$, $0<\tau<1$, and a realized initial threshold state at group size $n_0\geq2$, with $A_{n_0}>0$, $\widehat{\mathrm{ICC}}_{n_0}=\tau$, and $\tau>1/[G+n_0(G-1)]$. This state is treated as fixed, including in the stochastic analyses. The unique-crossing condition persists as group size increases. At a subsequent threshold state of common group size $n$, write $A_n$ and $W_n$ for its group-offset and within-group sums of squares. The fixed ICC constrains their ratio:
 
 $$
 \frac{W_n}{A_n}
@@ -243,6 +243,8 @@ m_n(c)=1+\frac{2c z_n(c)}{n+1}
            +\frac{z_n(c)^2}{(n+1)^2}
 }.\qquad(7)
 $$
+
+The threshold identity $W_k=\lambda_k A_k$, where $\lambda_k>0$ is the displayed ratio at group size $k$, and Equation (2a) imply $m_n(c)=[\lambda_n+\frac{n}{n+1}z_n(c)^2]/\lambda_{n+1}>0$ (see Appendix B.5). Thus a positive initial scale remains positive at every finite update, and the log multipliers used below are well-defined.
 
 Hence the next normalized radius depends only on $n$, $G$, $\tau$, and the **current** alignment $c$. It does not depend on the absolute value of $A_n$ or on which earlier sequence of on-frontier updates produced that state. The alignment remains defined relative to the *current* group-offset vector, not a fixed spatial direction.
 
@@ -348,7 +350,7 @@ p^{\star}=\frac{-h(c_1)}{h(c_2)-h(c_1)}.
 }\qquad(10)
 $$
 
-This share is interpreted as a *harmonic-time* share; it is also the usual long-run frequency for periodic, IID, or sufficiently regular schedules. More precisely, when the positive-direction harmonic-time proportion approaches $p^{\star}$, the leading logarithmic growth exponent is zero. This alone does **not** imply convergence of $A_N$ to a finite positive limit: that stronger conclusion also requires convergence of the centered harmonic drift series in Equation (9). Arbitrary schedules with the same unweighted frequency need not have the same harmonic-time balance. For the symmetric pair $\{-c,+c\}$,
+This share is interpreted as a *harmonic-time* share. Whenever the ordinary long-run frequency exists, its limit equals the limiting harmonic-time proportion (Appendix B.2). When the positive-direction harmonic-time proportion approaches $p^{\star}$, the leading logarithmic growth exponent is zero. Neither ordinary nor harmonic-time limiting frequency balance alone implies convergence of $A_N$ to a finite positive limit: that stronger conclusion requires convergence of the centered harmonic drift series in Equation (9). For the symmetric pair $\{-c,+c\}$,
 
 $$
 p^{\star}=\frac12-\frac{c}{2\sqrt{c^2+a_\infty}}<\frac12.
@@ -364,7 +366,7 @@ Hence a structurally neutral mixture requires more opposing than reinforcing mov
 
 ## IID alignment and the nonlinear stochastic growth exponent
 
-Suppose the directions $C_n$ are independent and identically distributed on $[-1,1]$, independently of the initial threshold state. Under the specified update rule, this also makes each $C_n$ independent of the preceding trajectory. Write
+Suppose the alignments $C_n$ are independent and identically distributed on $[-1,1]$. With the fixed initial threshold state, each $C_n$ is independent of the preceding scalar structural trajectory. Write
 
 $$
 \mu_h=E[h(C)],
@@ -383,7 +385,7 @@ $$
 \end{gathered}}\qquad(11)
 $$
 
-Accordingly, $\mu_h<0$ implies $A_N\to0$, $\mu_h>0$ implies $A_N\to\infty$, and $\mu_h=0$ implies convergence to a finite positive random scale, all almost surely. Since $z_n(C_n)$ is uniformly bounded above and below by positive constants for sufficiently large $n$, the frontier radii also tend to zero when $\mu_h<0$ and diverge when $\mu_h>0$. At $\mu_h=0$, they remain bounded above and away from zero almost surely. If the IID alignment law is **nondegenerate**, the radii do not converge almost surely: different alignment values recur indefinitely, and $z_\infty(c)$ is strictly increasing. The alternative normalization $\log(A_N/A_{n_0})-\mu_h\log(N/n_0)$ changes the limiting variable $L$ only by a deterministic constant, and its associated finite-horizon exponent $\log(A_N/A_{n_0})/\log(N/n_0)$ matches Figure 4.
+Accordingly, $\mu_h<0$ implies $A_N\to0$, $\mu_h>0$ implies $A_N\to\infty$, and $\mu_h=0$ implies convergence to a finite positive random scale, all almost surely. Since $z_n(C_n)$ is uniformly bounded above and below by positive constants for sufficiently large $n$, the frontier radii also tend to zero when $\mu_h<0$ and diverge when $\mu_h>0$. At $\mu_h=0$, they remain bounded above and away from zero almost surely. If the IID alignment law is **nondegenerate**, the radii do not converge almost surely: two separated alignment intervals of positive probability are visited infinitely often, and $z_\infty(c)$ is strictly increasing. The alternative normalization $\log(A_N/A_{n_0})-\mu_h\log(N/n_0)$ changes the limiting variable $L$ only by a deterministic constant, and its associated finite-horizon exponent $\log(A_N/A_{n_0})/\log(N/n_0)$ matches Figure 4.
 
 An especially useful implication is that $\mu_h$ need not have the same sign as the ordinary mean alignment $E[C]$. Indeed, $h$ is strictly convex on $[-1,1]$. Its second derivative can be written as
 
@@ -472,7 +474,7 @@ $$
 }\qquad(15)
 $$
 
-The persistence-invariant mean and the variance in Equation (15) are both on the **log** scale; $E[A_N]$ is not generally invariant to $\rho$. Under the asymptotically neutral marginal, the remaining expected log increments are $O(n^{-2})$ and sum to a finite, generally nonzero constant; neutral long-run exponent does not mean exact finite-step log neutrality. For the present two-direction frontier, $\delta_n>0$ because the exact frontier multiplier $m_n(c)$ is strictly increasing in $c$ (Appendix B.5). Hence increasing nonnegative persistence increases the variance. Since $\delta_n=O(n^{-1})$ and $|\rho|<1$, the variance has a finite limit as the horizon grows.
+The persistence-invariant mean and the variance in Equation (15) are both on the **log** scale; $E[A_N]$ is not generally invariant to $\rho$. Under the asymptotically neutral marginal, the remaining expected log increments are $O(n^{-2})$ and sum to a finite, generally nonzero constant; neutral long-run exponent does not mean exact finite-step log neutrality. For the present two-direction frontier, $\delta_n>0$ because the exact frontier multiplier $m_n(c)$ is strictly increasing in $c$ (Appendix B.5). Hence at a fixed stationary marginal the finite-horizon variance is nondecreasing in nonnegative persistence, and strictly increasing for horizons containing at least two updates. Since $\delta_n=O(n^{-1})$ and $|\rho|<1$, the variance has a finite limit as the horizon grows.
 
 Figure 5 illustrates this distinction at the neutral stationary marginal. With alignments $\{-0.5,+0.5\}$, $G=3$, and $\tau=0.80$, the theoretical standard deviations of the final log structural ratio after 5,000 updates are approximately $0.196$, $0.315$, $0.511$, and $0.804$ at persistence values $-0.5$, $0$, $0.5$, and $0.8$, respectively. They agree closely with the simulation-based standard deviations. For this example, the common theoretical expected log ratio after 5,000 updates is approximately $0.0229$, independent of persistence. This does **not** determine the median on the original $A$-ratio scale: the simulated medians vary around 1 (approximately $0.97$--$1.03$). For $p^{\star}\approx0.3536$, the strict-interior persistence lower bound is approximately $-0.5471$, which explains the smallest simulated value $\rho=-0.5$.
 
@@ -490,7 +492,7 @@ Figure 5 illustrates this distinction at the neutral stationary marginal. With a
 
 The fixed-ICC frontier characterizes the maximum admissible increment in within-group sum of squares along each centered proposal direction in the unique-crossing regime. Its anisotropy follows from the interaction between the proposal magnitude and alignment with the current group offsets. Repeated maximal updates induce a scale-free recurrence in which the alignment policy controls the evolution of the group-offset sum of squares.
 
-The nonlinear drift function identifies structural neutrality through harmonic-time balance for deterministic schedules and expected drift for stochastic alignments. In particular, the expansion induced by nondegenerate mean-zero IID alignments follows from strict convexity, rather than from a positive mean alignment. The stationary-ergodic exponent depends on the marginal alignment law, but a zero exponent alone does not establish convergence. For the neutral two-state Markov policy, the finite positive limiting scale and exact log-scale variance formula distinguish the roles of marginal drift and temporal dependence.
+The nonlinear drift function identifies zero growth exponents through limiting harmonic-time balance for deterministic schedules and expected drift for IID or stationary ergodic alignments; convergence at neutrality requires control of the centered harmonic series. In particular, the expansion induced by nondegenerate mean-zero IID alignments follows from strict convexity, rather than from a positive mean alignment. The stationary-ergodic exponent depends on the marginal alignment law, but a zero exponent alone does not establish convergence. For the neutral two-state Markov policy, the finite positive limiting scale and exact log-scale variance formula distinguish the roles of marginal drift and temporal dependence.
 
 The analysis concerns the balanced one-way ANOVA sample ICC, centered proposals, and the unique-crossing threshold-following regime. It does not evaluate downstream inferential performance or generalize to unbalanced groups and other structural measures. Within this scope, the directional frontier and its recurrence provide an exact characterization of how a prescribed statistical constraint governs admissible increments in dispersion and their sequential evolution.
 
@@ -660,7 +662,7 @@ $$
 
 Adding gives $h(c)+h(-c)=4c^2/a_\infty$. For a periodic $+c,-c$ schedule, the centered periodic component of $h(c_n)$ has bounded partial sums, so its harmonic-weighted series converges by summation by parts. The mean component equals $(2c^2/a_\infty)\sum 1/n$. Combined with Equation (9), this gives the stated positive exponent.
 
-A schedule with positive-direction harmonic-time proportion converging to $p$ has leading logarithmic growth exponent $(1-p)h(c_1)+p h(c_2)$. Setting this exponent equal to zero gives Equation (10). In general this establishes $\log A_N=o(\log N)$, **not** convergence of $A_N$; the latter requires convergence of the centered harmonic drift series. Periodic schedules have the needed convergence of the centered component because its partial sums are bounded. Because $h(c_1)<0<h(c_2)$, the solution lies strictly between zero and one. For $c_1=-c$ and $c_2=c$, substitution of the preceding expressions reduces the result to $p^{\star}=(s-c)/(2s)=1/2-c/(2s)$. The harmonic-time qualification follows because Equation (9) uses weights $1/n$; equality of unweighted frequencies alone does not control arbitrary harmonic-weighted schedules.
+A schedule with positive-direction harmonic-time proportion converging to $p$ has leading logarithmic growth exponent $(1-p)h(c_1)+p h(c_2)$. Setting this exponent equal to zero gives Equation (10). In general this establishes $\log A_N=o(\log N)$, **not** convergence of $A_N$; the latter requires convergence of the centered harmonic drift series. Periodic schedules have the needed convergence of the centered component because its partial sums are bounded. Because $h(c_1)<0<h(c_2)$, the solution lies strictly between zero and one. For $c_1=-c$ and $c_2=c$, substitution of the preceding expressions reduces the result to $p^{\star}=(s-c)/(2s)=1/2-c/(2s)$. If the ordinary limiting positive-direction frequency is $p$, the centered indicator partial sums satisfy $\sum_{n=n_0}^{k}(I_n-p)=o(k)$, where $I_n$ indicates selection of $c_2$. The Abel summation argument of Appendix B.4 then gives $\sum_{n=n_0}^{N-1}(I_n-p)/n=o(\log N)$, so the limiting harmonic-time proportion is also $p$. This does not imply convergence of the centered harmonic series.
 
 ## B.3. IID almost-sure convergence and strict convexity
 
@@ -683,19 +685,19 @@ Since $|t|<1$, every factor on the right is strictly positive, establishing Equa
 
 ## B.4. Stationary-ergodic first-order exponent
 
-Let $X_n=h(C_n)-\mu_h$. Birkhoff's ergodic theorem gives $S_N=\sum_{n=n_0}^{N-1}X_n=o(N)$ almost surely. For simplicity, shift the starting index to one; the finitely many omitted terms do not affect the limit. Abel summation yields
+Let $X_n=h(C_n)-\mu_h$. Define $S_k=\sum_{n=n_0}^{k}X_n$. Birkhoff's ergodic theorem gives $S_k=o(k)$ almost surely. Abel summation yields
 
 $$
-\sum_{n=1}^N\frac{X_n}{n}
-=\frac{S_N}{N}
-+\sum_{n=1}^{N-1}\frac{S_n}{n(n+1)}.
+\sum_{n=n_0}^{N-1}\frac{X_n}{n}
+=\frac{S_{N-1}}{N-1}
++\sum_{n=n_0}^{N-2}\frac{S_n}{n(n+1)}.
 $$
 
-Fix any $\epsilon>0$. Almost surely, for all sufficiently large $n$, $|S_n|\leq\epsilon n$. The tail of the last sum is therefore bounded by $\epsilon\sum_{n\leq N}1/(n+1)=O(\epsilon\log N)$; the finite initial segment divided by $\log N$ vanishes. Letting $\epsilon\downarrow0$ gives $\sum_{n\leq N}X_n/n=o(\log N)$ almost surely. Combining this with Equation (9) and the harmonic-series asymptotic proves Equation (13). When $\mu_h=0$, this argument alone gives no convergence of the centered harmonic sum.
+Fix any $\epsilon>0$. Almost surely, for all sufficiently large $n$, $|S_n|\leq\epsilon n$. The tail of the last sum is therefore bounded by $\epsilon\sum_{n=n_0}^{N-2}1/(n+1)=O(\epsilon\log N)$; the finite initial segment and the boundary term $S_{N-1}/(N-1)=o(1)$ divided by $\log N$ vanish. Letting $\epsilon\downarrow0$ gives $\sum_{n=n_0}^{N-1}X_n/n=o(\log N)$ almost surely. Combining this with Equation (9) and the harmonic-series asymptotic proves Equation (13). When $\mu_h=0$, this argument alone gives no convergence of the centered harmonic sum.
 
 ## B.5. Markov neutral convergence and variance
 
-With $I_n\in\{0,1\}$ stationary, write $X_n=I_n-p$. The transition parameterization implies
+With $I_n\in\{0,1\}$ stationary, write $X_n=I_n-p$ and use the natural filtration $\mathcal F_n=\sigma(I_{n_0},\ldots,I_n)$. The transition parameterization implies
 
 $$
 E[X_{n+1}\mid\mathcal F_n]=\rho X_n,
@@ -738,7 +740,7 @@ $$
 \end{gathered}
 $$
 
-The boundary term tends to zero because $|X_N|\leq1$ and $\delta_n\to0$. The final series converges absolutely because the $X_n$ are bounded and the differences of $\delta_n$ are summable. Since $1-\rho>0$, $S_N$ converges almost surely and in $L^2$. The exact log ratio consequently converges to finite $L_\rho$ in both senses, and exponentiation establishes Equation (14).
+The boundary term tends to zero because $|X_N|\leq1$ and $\delta_n\to0$. The final series converges absolutely because the $X_n$ are bounded and the differences of $\delta_n$ are summable. The deterministic bounds $|\delta_{N-1}|$ for the boundary term and the corresponding summable coefficient-difference tail for the series also give convergence in $L^2$. Since $1-\rho>0$, $S_N$ converges almost surely and in $L^2$. The exact log ratio consequently converges to finite $L_\rho$ in both senses, and exponentiation establishes Equation (14).
 
 The sign $\delta_n>0$ follows without assuming that every opposing move contracts $A_n$. On the threshold, let $\lambda_k=W_k/A_k>0$ denote the group-size-specific within/group-offset ratio determined by $G,\tau,k$. The identity $W_{n+1}=W_n+\frac{n}{n+1}r_n^2$ and the threshold relationship at $n+1$ yield
 
@@ -759,4 +761,4 @@ $$
 \end{gathered}
 $$
 
-This completes the neutral-boundary convergence and finite-horizon variance proof.
+By the $L^2$ convergence in Equation (14), the limiting variance equals $\operatorname{Var}(L_\rho)$. This completes the neutral-boundary convergence and finite-horizon variance proof.
