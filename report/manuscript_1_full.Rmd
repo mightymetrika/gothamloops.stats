@@ -1,5 +1,5 @@
 ---
-title: "Same ICC, Different Geometry"
+title: "Directional Geometry and Stochastic Dynamics of an Intraclass Correlation Frontier"
 subtitle: "Integrated manuscript — working draft"
 output:
   word_document:
@@ -140,6 +140,14 @@ The reproducible illustrations begin with three balanced groups: group A contain
 For sequential analyses, a first centered update at $c = 0$ brings the illustrative dataset to $\tau$ at group size four. Fixed-alignment displays then compare 50 further updates, including an exact step-specific $A$-neutral policy. The three IID alignment distributions are: **narrow negative**, $C\in\{-0.15,-0.05\}$ with probabilities $(0.50,0.50)$; **moderate mixed**, $C\in\{-0.50,+0.50\}$ with probabilities $(0.60,0.40)$; and **wide mixed**, $C\in\{-1,+1\}$ with probabilities $(0.55,0.45)$. Each has $E[C]=-0.10$. The IID comparisons use 5,000 updates and 400 independent paths per distribution; the neutral two-state Markov comparisons use 5,000 updates and 800 paths per persistence setting. We summarize log-growth exponents and final $A_N/A_{n_0}$ ratios; the Markov experiment also reports empirical standard deviations and central 95% simulation ranges. These ranges are descriptive simulation quantiles, not inferential confidence intervals.
 
 We compute proposed updates analytically and check the reported ICC using the balanced ANOVA formula with updated degrees of freedom. Closed-form predictions are compared with the exact recurrence and, where relevant, direct sequential updates from the R package `gothamloops.stats`. The algebraic updating identities do not require a Gaussian or random-effects sampling model.
+
+## Research origins and use of artificial intelligence
+
+The motivating concept for this research originated from the author's consideration of a practical problem: introducing novelty into everyday walking routes while retaining familiarity with the surrounding environment. This led to a broader interest in maximizing heterogeneity subject to the preservation of a structural constraint.
+
+The author explored this concept through mathematical reasoning and the development of Gotham Loops (<https://github.com/randomplayables/gothamloops>), a probability-based game with both a physical version using coin tosses and a computational implementation. The game was also designed as a citizen-science activity in which gameplay generates data for investigating relationships among route variability, the retention of spatial grouping structure, and game performance. The present manuscript develops a separate statistical formulation of the underlying concept through a prescribed intraclass correlation constraint; it does not analyze gameplay data.
+
+Generative artificial intelligence, principally ChatGPT (OpenAI), enabled the author to explore the mathematical implications of this concept more fully. Its assistance included mathematical formalization, derivation and proof development, computational implementation, numerical verification, critical assessment of mathematical arguments, and manuscript preparation. The author directed the research questions, scope, and development of the work. The mathematical arguments are presented explicitly, and the computational results are supported by reproducible source code. The author takes full responsibility for the accuracy, originality, and integrity of the final manuscript.
 
 # Theoretical Results
 
