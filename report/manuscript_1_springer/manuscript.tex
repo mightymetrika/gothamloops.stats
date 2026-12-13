@@ -241,7 +241,9 @@ For Theorems 2--5 and Proposition 1, fix \(G\geq3\), \(0<\tau<1\), and a realize
 
 Therefore, after normalizing the next frontier radius by \(\sqrt{A_n}\), the absolute structural scale disappears from the frontier equation.
 
+\begin{samepage}
 Define
+\nopagebreak[4]
 
 \[
 \begin{gathered}
@@ -252,6 +254,7 @@ a_n
 =\frac{\tau(n-1)+2}{\tau(n-1)+1}.
 \end{gathered}
 \]
+\end{samepage}
 
 In the regime of Theorem 1, \(a_n>0\).
 
@@ -485,6 +488,7 @@ Wide mixed & -0.1000 & 0.6064 & 0.5737 & 60.3400 & Expansion \\
 
 IID sampling is not necessary for a first-order growth exponent. Let \(\{C_n\}\) be a \textbf{stationary ergodic} sequence taking values in \([-1,1]\), and let \(\mu_h=E[h(C_n)]\) under its common marginal distribution.
 
+\begin{samepage}
 \begin{glproposition}[stationary-ergodic growth exponent]
 
 The normalized recurrence satisfies
@@ -498,6 +502,7 @@ The normalized recurrence satisfies
 \end{equation*}
 
 \end{glproposition}
+\end{samepage}
 
 Thus the stationary marginal distribution determines the first-order power-law exponent. For \(\mu_h\neq0\), its sign still determines contraction or expansion. \textbf{At \(\mu_h=0\), however, stationarity and ergodicity alone do not establish a finite positive limiting scale}; they give only \(\log A_N=o(\log N)\) almost surely. Stronger dependence conditions are required for the neutral-boundary conclusion.
 
@@ -594,9 +599,7 @@ The analysis concerns the balanced one-way ANOVA sample ICC, centered proposals,
 
 \textbf{Data availability:} The numerical illustrations use constructed datasets and simulated alignment sequences. No gameplay or other participant data are analyzed in this study. The scripts and materials for reproducing the results are described below.
 
-\textbf{Code availability}
-
-The supporting R package is \textbf{\texttt{gothamloops.stats}} (\url{https://github.com/mightymetrika/gothamloops.stats}). Reproducibility scripts for the figures and stochastic experiments are maintained in the project under \path{data-raw/manuscript_1_figures.R}, \path{data-raw/stochastic_alignment_exploration.R}, and \path{data-raw/manuscript_1_publication_figures.R}; the integrated manuscript source is \path{report/manuscript_1_full.Rmd}. {[}Insert the version-specific archival DOI and release identifier before submission.{]}
+\textbf{Code availability:} The supporting R package, \texttt{gothamloops.stats}, is available at \url{https://github.com/mightymetrika/gothamloops.stats}. The computational materials supporting this manuscript, including the package source, analysis scripts, archived plotting data, publication figures, automated tests, and reproducibility instructions, are archived on Zenodo (version 1.0, \url{https://doi.org/10.5281/zenodo.25159251}). This release corresponds to Git tag \texttt{manuscript-1-v1.0} and source commit \texttt{1c566a2}.
 
 \begin{thebibliography}{8}
 

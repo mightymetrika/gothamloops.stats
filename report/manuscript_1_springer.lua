@@ -195,6 +195,12 @@ function Pandoc(doc)
   assert(not env and figs==5 and tables==2,'Incomplete manuscript layout')
   out:insert(raw('\\end{document}'))
   local text=latex(out)
+  -- Keep short statements and their associated displays together. This is
+  -- a pagination change only; no mathematical text is rewritten.
+  text=replace_literal(text,'\nDefine\n\n\\[','\n\\begin{samepage}\nDefine\n\\nopagebreak[4]\n\n\\[')
+  text=replace_literal(text,'\\]\n\nIn the regime of Theorem 1,','\\]\n\\end{samepage}\n\nIn the regime of Theorem 1,')
+  text=replace_literal(text,'\\begin{glproposition}[stationary-ergodic growth exponent]','\\begin{samepage}\n\\begin{glproposition}[stationary-ergodic growth exponent]')
+  text=replace_literal(text,'\\end{glproposition}','\\end{glproposition}\n\\end{samepage}')
   -- Replace the source's author-year text with references to the inlined entries.
   text=replace_literal(text,'(Shrout and Fleiss 1979; McGraw and Wong 1996)','\\citep{ShroutFleiss1979,McGrawWong1996}')
   for j=2,5 do

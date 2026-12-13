@@ -105,7 +105,7 @@ try {
         "Template ZIP SHA256: $templateHash"
         "R Markdown SHA256: $sourceHash"
         "Final compile overfull boxes: $($overfull.Count)"
-        'Reference and DOI placeholder remains pending until archival release.'
+        'Research archive: https://doi.org/10.5281/zenodo.25159251 (version 1.0; source commit 1c566a2).'
     ) | Set-Content -LiteralPath (Join-Path $out 'build_info.txt') -Encoding UTF8
     $fontTool = Get-Command 'pdffonts.exe' -ErrorAction SilentlyContinue
     if ($fontTool) {

@@ -546,9 +546,7 @@ The analysis concerns the balanced one-way ANOVA sample ICC, centered proposals,
 
 **Data availability:** The numerical illustrations use constructed datasets and simulated alignment sequences. No gameplay or other participant data are analyzed in this study. The scripts and materials for reproducing the results are described below.
 
-**Code availability**
-
-The supporting R package is **`gothamloops.stats`** (https://github.com/mightymetrika/gothamloops.stats). Reproducibility scripts for the figures and stochastic experiments are maintained in the project under `data-raw/manuscript_1_figures.R`, `data-raw/stochastic_alignment_exploration.R`, and `data-raw/manuscript_1_publication_figures.R`; the integrated manuscript source is `report/manuscript_1_full.Rmd`. [Insert the version-specific archival DOI and release identifier before submission.]
+**Code availability:** The supporting R package, `gothamloops.stats`, is available at <https://github.com/mightymetrika/gothamloops.stats>. The computational materials supporting this manuscript, including the package source, analysis scripts, archived plotting data, publication figures, automated tests, and reproducibility instructions, are archived on Zenodo (version 1.0, <https://doi.org/10.5281/zenodo.25159251>). This release corresponds to Git tag `manuscript-1-v1.0` and source commit `1c566a2`.
 
 # References
 
