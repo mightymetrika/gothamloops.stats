@@ -1,9 +1,13 @@
 Package: gothamloops.stats
-Title: What the Package Does (One Line, Title Case)
+Title: Intraclass Correlation Frontiers and Sequential Updates
 Version: 0.0.0.9000
 Authors@R:
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+    person("Mackson", "Ncube", email = "macksonncube.stats@gmail.com",
+           role = c("aut", "cre"),
+           comment = c(ORCID = "0009-0001-2826-7490"))
+Description: Computes balanced one-way analysis of variance sample
+    intraclass correlations and explores constrained additions to grouped
+    observations, directional frontiers, and sequential updates.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

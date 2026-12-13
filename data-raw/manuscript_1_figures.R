@@ -148,13 +148,21 @@ build_manuscript_1_displays <- function(
     "run_gotham_neutral_markov_boundary_review"
   )
 
+  # Search the same lexical scope used by the actual analysis calls,
+  # including helpers sourced into a local verification environment.
+  lookup_env <- environment()
   missing_functions <- required_functions[
     !vapply(
       required_functions,
-      exists,
-      logical(1),
-      mode = "function",
-      inherits = TRUE
+      function(name) {
+        exists(
+          name,
+          envir = lookup_env,
+          mode = "function",
+          inherits = TRUE
+        )
+      },
+      logical(1)
     )
   ]
 
