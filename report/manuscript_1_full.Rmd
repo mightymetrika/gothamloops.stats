@@ -215,9 +215,9 @@ Because the right-hand side decreases with group size, this sufficient condition
 
 
 
-**(a)** ![Panel a. Frontier radius for centered proposals.](manuscript_1_assets/figure_1a_frontier_anisotropy.png){width=4.75in}
-
-**(b)** ![Panel b. Representative observations at three alignments.](manuscript_1_assets/figure_1b_representative_profiles.png){width=4.75in}
+```{r publication-fig1, echo=FALSE, out.width="4.68in", fig.alt="Directional frontier and representative observation profiles"}
+knitr::include_graphics("manuscript_1_assets/Fig1.png", auto_pdf = TRUE)
+```
 
 **Fig. 1** Fixed-ICC frontier geometry. (a) The admissible frontier radius rises from opposing to reinforcing alignment. (b) Representative maximal-displacement proposals at $c=-1,0,+1$ for target ICC $\tau=0.80$. Both panels use the canonical balanced three-group example
 
@@ -314,7 +314,9 @@ The step-specific opposing correction holds $A_{n+1}=A_n$ exactly. It differs fr
 
 
 
-![Sequential structural regimes at the same ICC threshold.](manuscript_1_assets/figure_2_sequential_regimes.png){width=5.5in}
+```{r publication-fig2, echo=FALSE, out.width="4.68in", fig.alt="Sequential structural regimes at the same ICC threshold."}
+knitr::include_graphics("manuscript_1_assets/Fig2.png", auto_pdf = TRUE)
+```
 
 **Fig. 2** Sequential frontier dynamics. Relative group-offset sum of squares over 50 updates under fixed opposing alignment, fixed orthogonality, exact finite-$n$ structural neutrality, and fixed reinforcing alignment. The ordinate uses a logarithmic scale; all paths remain on the same sample-ICC frontier
 
@@ -381,7 +383,9 @@ Hence a structurally neutral mixture requires more opposing than reinforcing mov
 
 
 
-![Nonlinear drift and asymmetric mixed-policy neutrality.](manuscript_1_assets/figure_3_nonlinear_neutrality.png){width=5.5in}
+```{r publication-fig3, echo=FALSE, out.width="4.68in", fig.alt="Nonlinear drift and asymmetric mixed-policy neutrality."}
+knitr::include_graphics("manuscript_1_assets/Fig3.png", auto_pdf = TRUE)
+```
 
 **Fig. 3** Nonlinear directional drift and structural neutrality. The curve is $h(c)$. The chord joining $c=-0.5$ and $c=+0.5$ represents mixtures: its equal-frequency midpoint has positive drift, whereas its zero crossing requires a greater share of opposing moves
 
@@ -427,7 +431,9 @@ In particular, **any nondegenerate mean-zero IID alignment distribution is expan
 
 
 
-![Same mean alignment, different stochastic growth regimes.](manuscript_1_assets/figure_4_same_mean_regimes.png){width=5.5in}
+```{r publication-fig4, echo=FALSE, out.width="4.68in", fig.alt="Same mean alignment, different stochastic growth regimes."}
+knitr::include_graphics("manuscript_1_assets/Fig4.png", auto_pdf = TRUE)
+```
 
 **Fig. 4** Identical ordinary mean alignment, different structural regimes. Three IID distributions with $E[C]=-0.10$ produce different $E[h(C)]$ and different finite-horizon growth. Points compare the theoretical drift with mean simulated exponents; intervals show central 95% simulation ranges
 
@@ -507,7 +513,9 @@ Fig. 5 illustrates this distinction at the neutral stationary marginal. With ali
 
 
 
-![Markov dependence changes variability under neutral marginal drift.](manuscript_1_assets/figure_5_neutral_markov_dependence.png){width=5.5in}
+```{r publication-fig5, echo=FALSE, out.width="4.68in", fig.alt="Markov dependence changes variability under neutral marginal drift."}
+knitr::include_graphics("manuscript_1_assets/Fig5.png", auto_pdf = TRUE)
+```
 
 **Fig. 5** Persistence-dependent variability at stochastic neutrality. The neutral stationary marginal and target ICC are fixed while Markov persistence changes. Points are simulated median final $A$ ratios; vertical bars show central 95% simulation ranges on a logarithmic ordinate
 
@@ -540,7 +548,7 @@ The analysis concerns the balanced one-way ANOVA sample ICC, centered proposals,
 
 **Code availability**
 
-The supporting R package is **`gothamloops.stats`** (https://github.com/mightymetrika/gothamloops.stats). Reproducibility scripts for the figures and stochastic experiments are maintained in the project under `data-raw/manuscript_1_figures.R` and `data-raw/stochastic_alignment_exploration.R`; the integrated manuscript source is `report/manuscript_1_full.Rmd`. [Insert the version-specific archival DOI and release identifier before submission.]
+The supporting R package is **`gothamloops.stats`** (https://github.com/mightymetrika/gothamloops.stats). Reproducibility scripts for the figures and stochastic experiments are maintained in the project under `data-raw/manuscript_1_figures.R`, `data-raw/stochastic_alignment_exploration.R`, and `data-raw/manuscript_1_publication_figures.R`; the integrated manuscript source is `report/manuscript_1_full.Rmd`. [Insert the version-specific archival DOI and release identifier before submission.]
 
 # References
 
